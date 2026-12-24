@@ -1518,10 +1518,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 281,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 194,
+      "only_per_symbol": 87,
+      "only_portfolio": 11
+     },
      "grokbot_trades": 205,
      "kill_switch_days": 1,
      "match_pct": 66.43835616438356,
      "matched": 194,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 11,
+      "refused_entry_direct": 87
+     },
      "mismatch_count": 98,
      "prices": {
       "by_reason": {
@@ -1601,8 +1612,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.027582949460885686,
-        "exit_over_5bps": 38,
+        "exit_max_rel": 0.00020034605227214897,
+        "exit_over_5bps": 0,
         "trades": 286
        },
        "trail_stop": {
@@ -1618,7 +1629,7 @@
         "trades": 8
        }
       },
-      "stop_kind_diff": 2
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 5,
@@ -1633,10 +1644,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 310,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 310,
+      "only_per_symbol": 0,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 310,
      "kill_switch_days": 0,
      "match_pct": 100.0,
      "matched": 310,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 0
+     },
      "mismatch_count": 0,
      "prices": {
       "by_reason": {
@@ -1648,8 +1670,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.027582949460885686,
-        "exit_over_5bps": 38,
+        "exit_max_rel": 0.00020034605227214897,
+        "exit_over_5bps": 0,
         "trades": 286
        },
        "trail_stop": {
@@ -1665,7 +1687,7 @@
         "trades": 8
        }
       },
-      "stop_kind_diff": 2
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 5,
@@ -1746,10 +1768,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 555,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 297,
+      "only_per_symbol": 258,
+      "only_portfolio": 29
+     },
      "grokbot_trades": 326,
      "kill_switch_days": 3,
      "match_pct": 50.85616438356164,
      "matched": 297,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 29,
+      "refused_entry_direct": 253
+     },
      "mismatch_count": 287,
      "prices": {
       "by_reason": {
@@ -1829,8 +1862,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 101,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 670
        },
        "trail_stop": {
@@ -1846,7 +1879,7 @@
         "trades": 9
        }
       },
-      "stop_kind_diff": 6
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 4,
@@ -1861,10 +1894,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 702,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 698,
+      "only_per_symbol": 4,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 698,
      "kill_switch_days": 1,
      "match_pct": 99.43019943019944,
      "matched": 698,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 4
+     },
      "mismatch_count": 4,
      "prices": {
       "by_reason": {
@@ -1876,8 +1920,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 101,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 666
        },
        "trail_stop": {
@@ -1893,7 +1937,7 @@
         "trades": 9
        }
       },
-      "stop_kind_diff": 6
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 4,
@@ -1976,10 +2020,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 1380,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 643,
+      "only_per_symbol": 737,
+      "only_portfolio": 127
+     },
      "grokbot_trades": 770,
      "kill_switch_days": 8,
      "match_pct": 42.667551426675516,
      "matched": 643,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 30,
+      "knock_on_only_grokbot": 127,
+      "refused_entry_direct": 707
+     },
      "mismatch_count": 864,
      "prices": {
       "by_reason": {
@@ -2066,8 +2121,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 251,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1657
        },
        "trail_stop": {
@@ -2083,7 +2138,7 @@
         "trades": 10
        }
       },
-      "stop_kind_diff": 19
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 8,
@@ -2099,10 +2154,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 1785,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1694,
+      "only_per_symbol": 91,
+      "only_portfolio": 11
+     },
      "grokbot_trades": 1705,
      "kill_switch_days": 3,
      "match_pct": 94.3207126948775,
      "matched": 1694,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 4,
+      "knock_on_only_grokbot": 11,
+      "refused_entry_direct": 87
+     },
      "mismatch_count": 102,
      "prices": {
       "by_reason": {
@@ -2120,8 +2186,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 241,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1571
        },
        "trail_stop": {
@@ -2137,7 +2203,7 @@
         "trades": 9
        }
       },
-      "stop_kind_diff": 16
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 8,
@@ -2221,10 +2287,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 1160,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 526,
+      "only_per_symbol": 634,
+      "only_portfolio": 96
+     },
      "grokbot_trades": 622,
      "kill_switch_days": 8,
      "match_pct": 41.87898089171974,
      "matched": 526,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 17,
+      "knock_on_only_grokbot": 96,
+      "refused_entry_direct": 617
+     },
      "mismatch_count": 730,
      "prices": {
       "by_reason": {
@@ -2311,8 +2388,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 230,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1412
        },
        "trail_stop": {
@@ -2328,7 +2405,7 @@
         "trades": 10
        }
       },
-      "stop_kind_diff": 18
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 9,
@@ -2344,10 +2421,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 1521,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1478,
+      "only_per_symbol": 43,
+      "only_portfolio": 6
+     },
      "grokbot_trades": 1484,
      "kill_switch_days": 2,
      "match_pct": 96.79109364767518,
      "matched": 1478,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 4,
+      "knock_on_only_grokbot": 6,
+      "refused_entry_direct": 39
+     },
      "mismatch_count": 49,
      "prices": {
       "by_reason": {
@@ -2365,8 +2453,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.11593533758088648,
-        "exit_over_5bps": 226,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1373
        },
        "trail_stop": {
@@ -2382,7 +2470,7 @@
         "trades": 10
        }
       },
-      "stop_kind_diff": 16
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 9,
@@ -2466,10 +2554,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 801,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 429,
+      "only_per_symbol": 372,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 429,
      "kill_switch_days": 4,
      "match_pct": 53.558052434456926,
      "matched": 429,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 367
+     },
      "mismatch_count": 372,
      "prices": {
       "by_reason": {
@@ -2555,8 +2654,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.04824222060113048,
-        "exit_over_5bps": 141,
+        "exit_max_rel": 0.00029112081513826826,
+        "exit_over_5bps": 0,
         "trades": 722
        },
        "trail_stop": {
@@ -2566,7 +2665,7 @@
         "trades": 18
        }
       },
-      "stop_kind_diff": 15
+      "stop_kind_diff": 2
      },
      "reasons": {
       "breakeven_stop": 2,
@@ -2581,10 +2680,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 801,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 797,
+      "only_per_symbol": 4,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 797,
      "kill_switch_days": 0,
      "match_pct": 99.50062421972534,
      "matched": 797,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 4
+     },
      "mismatch_count": 4,
      "prices": {
       "by_reason": {
@@ -2602,8 +2712,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.04824222060113048,
-        "exit_over_5bps": 141,
+        "exit_max_rel": 0.00029112081513826826,
+        "exit_over_5bps": 0,
         "trades": 718
        },
        "trail_stop": {
@@ -2613,7 +2723,7 @@
         "trades": 18
        }
       },
-      "stop_kind_diff": 15
+      "stop_kind_diff": 2
      },
      "reasons": {
       "breakeven_stop": 2,
@@ -2696,10 +2806,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 258,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 217,
+      "only_per_symbol": 41,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 217,
      "kill_switch_days": 1,
      "match_pct": 84.10852713178295,
      "matched": 217,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 41
+     },
      "mismatch_count": 41,
      "prices": {
       "by_reason": {
@@ -2773,8 +2894,8 @@
       "by_reason": {
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.011219381458969613,
-        "exit_over_5bps": 48,
+        "exit_max_rel": 0.00024246342843281532,
+        "exit_over_5bps": 0,
         "trades": 253
        },
        "trail_stop": {
@@ -2784,7 +2905,7 @@
         "trades": 8
        }
       },
-      "stop_kind_diff": 2
+      "stop_kind_diff": 0
      },
      "reasons": {
       "stop": 253,
@@ -2797,17 +2918,28 @@
     },
     "portfolio": {
      "freqtrade_trades": 261,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 261,
+      "only_per_symbol": 0,
+      "only_portfolio": 0
+     },
      "grokbot_trades": 261,
      "kill_switch_days": 0,
      "match_pct": 100.0,
      "matched": 261,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 0
+     },
      "mismatch_count": 0,
      "prices": {
       "by_reason": {
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.011219381458969613,
-        "exit_over_5bps": 48,
+        "exit_max_rel": 0.00024246342843281532,
+        "exit_over_5bps": 0,
         "trades": 253
        },
        "trail_stop": {
@@ -2817,7 +2949,7 @@
         "trades": 8
        }
       },
-      "stop_kind_diff": 2
+      "stop_kind_diff": 0
      },
      "reasons": {
       "stop": 253,
@@ -2898,10 +3030,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 1827,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 929,
+      "only_per_symbol": 898,
+      "only_portfolio": 190
+     },
      "grokbot_trades": 1119,
      "kill_switch_days": 2,
      "match_pct": 46.05850272682201,
      "matched": 929,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 7,
+      "knock_on_only_grokbot": 190,
+      "refused_entry_direct": 891
+     },
      "mismatch_count": 1088,
      "prices": {
       "by_reason": {
@@ -3000,8 +3143,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.04104248525165799,
-        "exit_over_5bps": 291,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1606
        },
        "trail_stop": {
@@ -3017,7 +3160,7 @@
         "trades": 9
        }
       },
-      "stop_kind_diff": 20
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 4,
@@ -3033,10 +3176,21 @@
     },
     "portfolio": {
      "freqtrade_trades": 2209,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1932,
+      "only_per_symbol": 278,
+      "only_portfolio": 113
+     },
      "grokbot_trades": 2045,
      "kill_switch_days": 1,
      "match_pct": 83.125269048644,
      "matched": 1931,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 114,
+      "refused_entry_direct": 273
+     },
      "mismatch_count": 392,
      "prices": {
       "by_reason": {
@@ -3054,8 +3208,8 @@
        },
        "stop": {
         "entry_max_rel": 0.0,
-        "exit_max_rel": 0.04104248525165799,
-        "exit_over_5bps": 252,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
         "trades": 1406
        },
        "trail_stop": {
@@ -3071,7 +3225,7 @@
         "trades": 9
        }
       },
-      "stop_kind_diff": 18
+      "stop_kind_diff": 0
      },
      "reasons": {
       "breakeven_stop": 4,

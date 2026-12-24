@@ -249,15 +249,40 @@ class GrokBotFamD(IStrategy):
             return False
         return True
 
+    def _hand_over(self, trade: Trade, side: str, level: float) -> float:
+        """The stop price to hand to Freqtrade so that its tick rounding lands on the trigger."""
+        tick = trade.price_precision
+        if tick is not None and trade.precision_mode_price != 4:      # decimal places -> tick
+            tick = 10.0 ** -int(tick)
+        return core.stop_on_tick(side, level, tick)[1]
+
+    def bot_loop_start(self, current_time: Optional[datetime] = None, **kwargs) -> None:
+        """Put the stop decided at the last close in force BEFORE the new candle is checked.
+
+        Freqtrade only asks custom_stoploss() while the candle has not reached the stop it
+        already holds.  A candle that runs through both the old and the tightened level would
+        then fill at the OLD one, one candle late for the level (17% of setup D's stop exits in
+        the first parity run).  The study's rule is "decided at the close, in force from the
+        next bar", so the level is moved here, at the candle open, from closed candles only."""
+        if current_time is None or self.famd_setup == core.SETUP_FIXED:
+            return
+        if self.config.get('runmode') not in (RunMode.BACKTEST, RunMode.HYPEROPT):
+            return
+        for trade in Trade.get_trades_proxy(is_open=True):
+            pos = self.famd_position(trade, current_time)
+            if pos is None or pos['held'] < 1 or pos['level'] == pos['stop_initial']:
+                continue
+            hand = self._hand_over(trade, pos['side'], pos['level'])
+            ref = hand / 2.0 if trade.is_short else hand * 2.0
+            trade.adjust_stop_loss(ref, stoploss_from_absolute(
+                hand, ref, is_short=trade.is_short, leverage=trade.leverage or 1.0))
+
     def custom_stoploss(self, pair: str, trade: Trade, current_time: datetime, current_rate: float,
                         current_profit: float, after_fill: bool, **kwargs) -> Optional[float]:
         pos = self.famd_position(trade, current_time)
         if pos is None:
             return None
-        tick = trade.price_precision
-        if tick is not None and trade.precision_mode_price != 4:      # decimal places -> tick
-            tick = 10.0 ** -int(tick)
-        _trigger, hand_over = core.stop_on_tick(pos['side'], pos['level'], tick)
+        hand_over = self._hand_over(trade, pos['side'], pos['level'])
         value = stoploss_from_absolute(hand_over, current_rate, is_short=trade.is_short,
                                        leverage=trade.leverage or 1.0)
         return value if value > 0 and math.isfinite(value) else None

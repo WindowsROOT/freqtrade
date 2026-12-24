@@ -405,6 +405,51 @@ def test_custom_stoploss_hands_freqtrade_the_tick_trigger():
     assert trig_s < rate * (1 + value / 3.0) < trig_s + 0.01  # rounds DOWN to the trigger
 
 
+def test_tightened_stop_is_in_force_at_the_candle_open(mocker):
+    """Setup D: the level decided at the last close is pushed into the trade at the candle
+    open (bot_loop_start), from closed candles only; setup F and non-backtest modes do nothing."""
+    strat, _ = make('GrokBotFamDSwing20D', runmode=RunMode.BACKTEST)
+    bars = strat._famd_bars['BTC/USDT:USDT']
+    found = None
+    for e in range(60, 330):
+        if bars['stop_long'][e - 1] != bars['stop_long'][e - 1]:
+            continue
+        trade = trade_at(strat, e)
+        for i in range(e + 1, e + 40):
+            pos = strat.famd_position(trade, T0 + i * H4)
+            if pos['close']:
+                break
+            if pos['level'] != pos['stop_initial']:
+                found = (trade, i, pos)
+                break
+        if found:
+            break
+    assert found, "no tightened stop in the synthetic walk"
+    trade, i, pos = found
+    calls = []
+    trade.adjust_stop_loss = lambda price, ratio: calls.append(price * (1 - ratio / 3.0))
+    mocker.patch.object(fam.Trade, 'get_trades_proxy', return_value=[trade])
+    strat.bot_loop_start(current_time=T0 + i * H4)
+    trigger, hand = core.stop_on_tick("long", pos['level'], 0.01)
+    assert len(calls) == 1 and calls[0] == pytest.approx(hand, rel=1e-12)
+    assert trigger - 0.01 < calls[0] < trigger <= pos['level']
+    # nothing later than the last closed candle was read
+    for key in ('high', 'low', 'close'):
+        for j in range(i, len(bars[key])):
+            bars[key][j] *= 5.0
+    strat._famd_state.clear()
+    calls.clear()
+    strat.bot_loop_start(current_time=T0 + i * H4)
+    assert calls == [pytest.approx(hand, rel=1e-12)]
+    # setup F never moves a stop; other run modes are left alone
+    fixed, _ = make('GrokBotFamDSwing20F', runmode=RunMode.BACKTEST)
+    calls.clear()
+    fixed.bot_loop_start(current_time=T0 + i * H4)
+    other, _ = make('GrokBotFamDSwing20D', runmode=RunMode.PLOT)
+    other.bot_loop_start(current_time=T0 + i * H4)
+    assert calls == []
+
+
 def test_confirm_entry_refuses_a_gap_through_the_stop_and_stake_is_risk_sized():
     strat, _ = make('GrokBotFamDSwing20F')
     bars = strat._famd_bars['BTC/USDT:USDT']

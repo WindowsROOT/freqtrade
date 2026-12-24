@@ -430,7 +430,27 @@ def main():
                                   kill_switch_days=port["kill_switch_days"],
                                   signals_blocked=port["signals_blocked"], skipped=port["skipped"]),
             }
-            row["portfolio"]["mismatch_count"] = len(row["portfolio"].pop("mismatches"))
+            # Reference B: every difference is the engine's portfolio risk budget at work.
+            # "direct": the port's trade whose entry GrokBot's portfolio engine refused;
+            # "knock_on": what follows while GrokBot is flat and the port is not (or the reverse).
+            port_refused = {(r["symbol"], r["entry_bar"]) for r in port["refused_entries"]}
+            pm = row["portfolio"].pop("mismatches")
+            direct = sum(1 for m in pm if m["kind"] == "only_freqtrade"
+                         and (m["symbol"], m["entry_bar"]) in port_refused)
+            row["portfolio"]["mismatch_count"] = len(pm)
+            row["portfolio"]["mismatch_classes"] = {
+                "refused_entry_direct": direct,
+                "knock_on_only_freqtrade": sum(1 for m in pm if m["kind"] == "only_freqtrade") - direct,
+                "knock_on_only_grokbot": sum(1 for m in pm if m["kind"] == "only_grokbot"),
+                "knock_on_exit_differs": sum(1 for m in pm if m["kind"] == "differs")}
+            # the same engine, portfolio vs per symbol: identical trade keys = no coupling at all
+            keys_a = {(t["symbol"], t["entry_bar"], t["exit_bar"], t["reason"], t["side"])
+                      for t in per_symbol["trades"]}
+            keys_b = {(t["symbol"], t["entry_bar"], t["exit_bar"], t["reason"], t["side"])
+                      for t in port["trades"]}
+            row["portfolio"]["grokbot_portfolio_vs_per_symbol"] = {
+                "common": len(keys_a & keys_b), "only_per_symbol": len(keys_a - keys_b),
+                "only_portfolio": len(keys_b - keys_a)}
             table.append(row)
             print("%-14s %s  FT %4d | per-symbol GB %4d match %7.3f%% (%d mismatches) | "
                   "portfolio GB %4d match %7.3f%% refusals %s" % (

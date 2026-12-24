@@ -1,0 +1,7 @@
+filename,strategy,has_bias,total_signals,biased_entry_signals,biased_exit_signals,biased_indicators
+grokbot_famd.py,GrokBotFamDSwing50F,False,20,0,0,
+grokbot_famd.py,GrokBotFamDSwing20D,False,20,0,0,
+grokbot_famd.py,GrokBotFamDInternalConfF,False,20,0,0,
+grokbot_famd.py,GrokBotFamDEmaD,False,20,0,0,
+grokbot_famd.py,GrokBotFamDBbRsiF,False,20,0,0,
+grokbot_famd.py,GrokBotFamDFvgD,False,20,0,0,
