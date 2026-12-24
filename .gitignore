@@ -6,6 +6,12 @@ config*.json
 logfile.txt
 user_data/*
 !user_data/strategy/sample_strategy.py
+# GrokBot paper setup (configs carry no keys; data, results and databases stay ignored)
+!user_data/config.grokbot.json
+!user_data/config.grokbot.parity-spot.json
+!user_data/strategies/
+user_data/strategies/*
+!user_data/strategies/grokbot_*.py
 !user_data/notebooks
 user_data/notebooks/*
 freqtrade-plot.html
