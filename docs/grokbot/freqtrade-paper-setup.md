@@ -9,7 +9,7 @@
 - ติดตั้ง Freqtrade จาก fork ของ Kit ได้แล้ว: `freqtrade develop-6fd003c65` บน Python 3.10.19
 - Freqtrade ให้ผลตรงกับ GrokBot PR #23 ทุกรอบซื้อขาย: ETH 4H ปิดครบ 91 จาก 91 รอบ เวลาเข้าออกตรงกันทุกรอบ ETH 1D 8 จาก 8 รอบ
 - ตัวเลขผลตอบแทนต่างกัน 0.16 ถึง 0.21 จุด เพราะ Freqtrade บังคับขายถุงที่ยังถืออยู่ตอนจบและคิดค่าธรรมเนียมขาย ส่วน GrokBot ตีราคาถุงโดยไม่คิดค่าขาย พอตีราคาแบบเดียวกันตัวเลขตรงกัน (ตารางข้อ 4)
-- กฎความเสี่ยงของ GrokBot อยู่ใน base class `GrokBotRiskBase` แล้ว มี test 41 ข้อ ผ่านทั้งหมด
+- กฎความเสี่ยงของ GrokBot อยู่ใน base class `GrokBotRiskBase` แล้ว มี test 49 ข้อ ผ่านทั้งหมด
 - PR #23 สรุปว่า NO-GO และงานนี้ไม่ได้เปลี่ยนข้อสรุปนั้น กลยุทธ์นี้ใช้เพื่อตรวจว่า Freqtrade คำนวณตรงกับ GrokBot เท่านั้น
 - เรื่องใหญ่ที่ Kit ต้องตัดสินใจ: **fork นี้เป็นโค้ดเดือนพฤษภาคม 2022 ตามหลัง upstream 17,220 commit** (ข้อ 8)
 
@@ -62,7 +62,7 @@ cd ~/GrokBot-freqtrade
 | `user_data/strategies/grokbot_sbd_core.py` | Indicator และสัญญาณของ PR #23 (port ตรงจาก `sbd_core.py`) |
 | `user_data/strategies/grokbot_sbd.py` | `GrokBotSbdEth4h`, `GrokBotSbdEth1d` (parity, spot, DCA) และ `GrokBotSbdRisk` (ใช้กฎความเสี่ยง) |
 | `scripts/grokbot/parity_check.py` | เทียบผล Freqtrade กับ simulator ของ GrokBot ทีละรอบ |
-| `tests/grokbot/test_grokbot_risk.py` | Test 41 ข้อ |
+| `tests/grokbot/test_grokbot_risk.py` | Test 49 ข้อ |
 | `.gitignore` | เปิดให้ commit เฉพาะ config สองไฟล์และ `user_data/strategies/grokbot_*.py` ข้อมูลราคา ผล backtest และ database ยัง ignore เหมือนเดิม |
 
 ## 4. Parity กับ GrokBot PR #23
@@ -157,7 +157,7 @@ Strategy ของ PR #23 เป็น spot ไม่ใช้ leverage แล�
 |---|---|---|
 | เสี่ยง 0.5% ของ equity ต่อไม้ คิดจากระยะ stop | `custom_stake_amount`: `risk = 0.005 x equity`, `stake = risk / ((ระยะ stop + ต้นทุนไปกลับ) x leverage)` | equity = ทุนตั้งต้น + กำไรขาดทุนที่ปิดแล้ว ต้นทุนไปกลับตั้งไว้ 0.10% เพื่อให้ขาดทุนรวมค่าธรรมเนียมไม่เกินงบ เหมือน `unit_worst_loss` ของ GrokBot ถ้า stake ต่ำกว่าขั้นต่ำของ exchange จะไม่เข้าไม้ (ไม่ปัดขึ้น) |
 | Isolated, leverage ไม่เกิน 3x | `leverage()` คืนค่าไม่เกิน 3 เสมอ และ `bot_start` ปฏิเสธ config ที่ไม่ใช่ isolated | spot ใช้ 1x |
-| Hard stop ไม่ trailing | `trailing_stop = False`, `use_custom_stoploss = False`, `stoploss_on_exchange = True` | `bot_start` ปฏิเสธการรันถ้า subclass หรือ config เปิด trailing, custom stoploss, หรือ position adjustment |
+| Hard stop ไม่ trailing | `trailing_stop = False`, `use_custom_stoploss = False`, `stoploss_on_exchange = True` | `bot_start` ปฏิเสธการรันถ้า subclass หรือ config เปิด trailing, custom stoploss, position adjustment, Edge, ปิด `stoploss_on_exchange` หรือตั้ง `dry_run: false` |
 | ขาดทุนรายวัน 2.5% หยุดเปิดไม้ใหม่ รีเซ็ต 00:00 UTC | `confirm_trade_entry` และ `custom_stake_amount` ตรวจทุกครั้งก่อนเข้า `bot_loop_start` ตรวจทุกรอบใน dry-run | ขาดทุนของวัน = กำไรขาดทุนที่ปิดวันนี้ + ขาดทุนที่ยังไม่ปิดของไม้ที่เปิดอยู่ กำไรที่ยังไม่ปิดไม่นำมาหักล้าง เมื่อถึง 2.5% ของ equity ต้นวันจะล็อกจนถึง 00:00 UTC แม้ราคาฟื้น |
 | แพ้ติดกัน 3 ไม้ พัก 30 นาที | `confirm_trade_entry` ดู 3 ไม้ล่าสุดที่ปิด | GrokBot รีเซ็ตตัวนับหลังเริ่มพัก ที่นี่ดูจาก 3 ไม้ล่าสุดโดยตรง ผลเหมือนกันในกรณีปกติ |
 | ไม่มีสัญญาณ ถือเงินสด | base class ไม่สร้างคำสั่งเข้าเอง และปฏิเสธ `force_entry_enable` | |
@@ -170,6 +170,24 @@ Strategy ของ PR #23 เป็น spot ไม่ใช้ leverage แล�
 - **ไม่ใช้ protection `MaxDrawdown` ของ Freqtrade กับกฎ 2.5%** เพราะมันรวมอัตรากำไรต่อ stake ของแต่ละไม้ ไม่ใช่ equity ของบัญชี ไม้ที่โดน stop หนึ่งไม้ (-6% ของ stake) จะทำให้มันทำงานทันทีทั้งที่บัญชีเสียแค่ 0.5%
   ใช้ `StoplossGuard` (โดน stop 3 ครั้งใน 24 ชั่วโมง ล็อก 30 นาที) เป็นชั้นที่สองแทน
 - ระหว่างทำพบบั๊กของตัวเองหนึ่งจุดและแก้แล้ว: ตัวกรอง `close_date` ของ Freqtrade เป็นแบบ "มากกว่า" ไม้ที่ปิดตรง 00:00 UTC จึงหลุดจากการนับ ทำให้ kill-switch พลาดหนึ่งครั้งใน backtest มี test กันไว้แล้ว
+
+### ผลจาก reviewer (subagent อ่านอย่างเดียว)
+
+Reviewer ตรวจ 4 เรื่อง: look-ahead, ความปลอดภัย, ความถูกต้องของ risk base, และเส้นทาง live/dry-run
+
+- **Look-ahead: ไม่พบ** สัญญาณบน ETH 4H จริง 10,913 แท่ง ตัดที่ 60 จุดสุ่มต่อ detector ไม่มีสัญญาณเปลี่ยน
+- **ความปลอดภัย: ไม่พบปัญหา** `dry_run` เป็น true ทั้งสอง config, key / secret / token ว่าง, ไม่มีข้อมูลส่วนตัวในไฟล์ใหม่
+- **Risk base: สูตรขนาดไม้ เพดาน leverage ขอบวัน และ timezone ถูกต้อง** แต่พบช่องโหว่ที่แก้แล้วใน commit ที่สอง:
+  - ถ้าโค้ดตรวจความเสี่ยง error Freqtrade จะถือว่า "ยืนยันเข้าไม้" และใช้ stake เต็มที่เสนอ ตอนนี้ทั้ง `confirm_trade_entry` และ `custom_stake_amount` ปฏิเสธไม้เมื่อ error (fail closed)
+  - `edge.enabled`, `order_types` จาก config, `dry_run: false`, และค่าพัก 30 นาทีที่ถูกลด ไม่เคยถูกตรวจ ตอนนี้ `grok_validate` ปฏิเสธทั้งหมด และถูกเรียกก่อนเข้าไม้ครั้งแรกด้วย เผื่อ subclass เขียนทับ `bot_start`
+  - ราคาที่ใช้ตี unrealized ถูกกรองตามเวลาแล้ว (กันกรณีคู่เหรียญมีข้อมูลเริ่มไม่พร้อมกันใน backtest)
+  - ตัวล็อก kill-switch รีเซ็ตเมื่อเวลาเดินถอยหลัง (เริ่ม backtest รอบใหม่)
+- **ยังไม่ได้แก้:**
+  - บน Binance ใน fork รุ่นนี้ stop บน exchange วางได้เฉพาะแบบ stop-limit (limit ห่างจากราคา stop ราว 1%) ราคาที่กระโดดข้ามช่วงนั้นจะไม่ถูก fill มีผลเฉพาะ live ใน dry-run bot บังคับ stop เอง
+  - ตัวล็อก kill-switch อยู่ในหน่วยความจำ restart bot แล้วหาย ถ้าขาดทุนของวันยังเกิน 2.5% จะล็อกใหม่เอง แต่ถ้าล็อกเพราะขาดทุนค้างที่ฟื้นแล้ว จะไม่ล็อกซ้ำ
+  - ใน backtest kill-switch ถูกประเมินเฉพาะตอนมีสัญญาณเข้า ใน dry-run ประเมินทุกรอบ backtest จึงหลวมกว่าเล็กน้อย
+
+ผล backtest ของ `GrokBotSbdRisk` หลังแก้เท่าเดิมทุกตัวเลข (550 ไม้, -3.32%)
 
 ## 6. วิธีรัน dry-run
 
@@ -193,7 +211,7 @@ cd ~/GrokBot-freqtrade
 
 Fork รุ่นนี้ไม่มีคำสั่ง `freqtrade show-config` (เพิ่มเข้ามาใน Freqtrade รุ่นหลัง) ใช้ `list-strategies` และ `backtesting` ตรวจ config แทน
 
-ทดสอบ dry-run แล้ว 50 วินาที: bot ขึ้นสถานะ RUNNING, log แจ้ง "Dry run is enabled. All trades are simulated.", ไม่มี error, ปิดด้วย SIGINT ได้ปกติ ไม่มีไม้เปิดในช่วงนั้น
+ทดสอบ dry-run แล้ว 50 วินาที (และอีก 25 วินาทีหลังแก้ตาม reviewer): bot ขึ้นสถานะ RUNNING, log แจ้ง "Dry run is enabled. All trades are simulated.", ไม่มี error, ปิดด้วย SIGINT ได้ปกติ ไม่มีไม้เปิดในช่วงนั้น
 
 ห้ามเปลี่ยน `dry_run` เป็น `false` ใน config นี้ และห้ามใส่ key กฎของ GrokBot คือ live ปิดจนกว่าจะพิสูจน์ edge หลังหักค่าธรรมเนียมบน out-of-sample ซึ่ง strategy นี้ไม่ผ่าน
 
@@ -205,11 +223,11 @@ Fork รุ่นนี้ไม่มีคำสั่ง `freqtrade show-conf
 
 | ชุด | ผล |
 |---|---|
-| `tests/grokbot` (ใหม่) | 41 ผ่าน |
-| รวมกับ test เดิมที่เกี่ยวข้อง (`test_wallets`, `test_protections`, `test_persistence`, `test_strategy_helpers`, `test_configuration`) | 457 ผ่าน, 1 ข้าม |
+| `tests/grokbot` (ใหม่) | 49 ผ่าน |
+| รวมกับ test เดิมที่เกี่ยวข้อง (`test_wallets`, `test_protections`, `test_persistence`, `test_strategy_helpers`, `test_configuration`) | 465 ผ่าน, 1 ข้าม |
 
 Test ใหม่ครอบคลุม: ขนาดไม้ (0.5% ที่ stop, stop กว้างไม้เล็ก, รวมต้นทุน, ขั้นต่ำและเพดาน, spot กับ futures), เพดาน leverage 3x,
-การปฏิเสธ config ที่ผ่อนกฎ, kill-switch 2.5% (เกณฑ์, realized + unrealized, กำไรค้างไม่หักล้าง, ขอบวัน 00:00 UTC, ล็อกถึงเที่ยงคืนแล้วรีเซ็ต),
+การปฏิเสธ config ที่ผ่อนกฎ, การปิดประตูเมื่อตัวตรวจเองพัง (fail closed), kill-switch 2.5% (เกณฑ์, realized + unrealized, กำไรค้างไม่หักล้าง, ขอบวัน 00:00 UTC, ล็อกถึงเที่ยงคืนแล้วรีเซ็ต),
 พัก 30 นาทีหลังแพ้ 3 ไม้, และสัญญาณไม่มองอนาคต (สัญญาณของแท่งเดิมไม่เปลี่ยนเมื่อเพิ่มแท่งใหม่ ทั้ง 3 detector)
 
 Test เดิมที่รันไม่ได้: `tests/optimize/*` และ `tests/strategy/test_interface.py` เพราะ import scikit-learn / scikit-optimize ซึ่งไม่ได้ติดตั้ง ไม่เกี่ยวกับโค้ดที่เพิ่ม

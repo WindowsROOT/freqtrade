@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 from freqtrade.exceptions import OperationalException
+from freqtrade.exchange import timeframe_to_prev_date
 from freqtrade.persistence import Trade
 from freqtrade.strategy import IStrategy
 
@@ -110,11 +111,14 @@ class GrokBotRiskBase(IStrategy):
         'entry': 'market',
         'exit': 'market',
         'stoploss': 'market',
-        'stoploss_on_exchange': True,        # live: the stop rests on the exchange
+        # live: the stop rests on the exchange.  On Binance this fork can only place it as a
+        # stop-LIMIT (limit about 1% beyond the stop price), which a gap can jump over.
+        'stoploss_on_exchange': True,
         'stoploss_on_exchange_interval': 60,
     }
 
     _grok_kill_day: Optional[str] = None
+    _grok_validated = False
 
     @property
     def protections(self):
@@ -153,8 +157,19 @@ class GrokBotRiskBase(IStrategy):
             errors.append("futures needs margin_mode = isolated")
         if cfg.get('force_entry_enable') or cfg.get('forcebuy_enable'):
             errors.append("force_entry_enable must be off (no forced entries)")
+        if not cfg.get('dry_run', True):
+            errors.append("dry_run must be true (paper only)")
+        if (cfg.get('edge') or {}).get('enabled'):
+            errors.append("edge must be disabled (it replaces the sizing and the stop)")
+        if not self.order_types.get('stoploss_on_exchange'):
+            errors.append("order_types.stoploss_on_exchange must be true")
+        if not (1 <= self.grok_max_consecutive_losses <= 3):
+            errors.append("grok_max_consecutive_losses must be in [1, 3]")
+        if self.grok_cooldown_minutes < 30:
+            errors.append("grok_cooldown_minutes must be >= 30")
         if errors:
             raise OperationalException("GrokBot risk rules: " + "; ".join(errors))
+        self._grok_validated = True
 
     # ------------------------------------------------------------------ leverage
 
@@ -173,14 +188,18 @@ class GrokBotRiskBase(IStrategy):
 
     # ------------------------------------------------------------------ equity
 
-    def grok_last_rate(self, trade: Trade) -> float:
-        """Last closed candle's close of the trade's pair (open rate when there is no data)."""
-        try:
-            df, _ = self.dp.get_analyzed_dataframe(trade.pair, self.timeframe)
+    def grok_last_rate(self, trade: Trade, current_time: datetime) -> float:
+        """Close of the trade's pair's last candle that closed before ``current_time`` (open rate
+        when there is no data).  Filtered by time: the backtest dataprovider slices every pair
+        with the index of the pair being processed."""
+        if self.dp is None:
+            return float(trade.open_rate)
+        df, _ = self.dp.get_analyzed_dataframe(trade.pair, self.timeframe)
+        if df is not None and len(df) > 0:
+            start = timeframe_to_prev_date(self.timeframe, _utc(current_time))
+            df = df.loc[df['date'] < start]
             if len(df) > 0:
                 return float(df['close'].iloc[-1])
-        except Exception:                                   # no dataprovider / no data yet
-            pass
         return float(trade.open_rate)
 
     def grok_realized_equity(self, open_trades: List[Trade]) -> float:
@@ -198,7 +217,7 @@ class GrokBotRiskBase(IStrategy):
                         if t.close_date is not None and day_start <= _utc(t.close_date) <= now]
         realized_today = sum(float(t.close_profit_abs or 0.0) for t in closed_today)
         equity = self.grok_realized_equity(open_trades)
-        unrealized = [float(t.calc_profit(self.grok_last_rate(t))) for t in open_trades]
+        unrealized = [float(t.calc_profit(self.grok_last_rate(t, now))) for t in open_trades]
         return {"day": day_start.strftime("%Y-%m-%d"), "equity": equity,
                 "day_start_equity": equity - realized_today,
                 "realized_today": realized_today, "unrealized": unrealized}
@@ -208,6 +227,8 @@ class GrokBotRiskBase(IStrategy):
     def grok_kill_switch_active(self, current_time: datetime) -> bool:
         """True when the 2.5% daily-loss kill-switch blocks new entries.  Latched until 00:00 UTC."""
         s = self.grok_day_state(current_time)
+        if self._grok_kill_day is not None and s["day"] < self._grok_kill_day:
+            self._grok_kill_day = None                      # time went back: a new backtest run
         if self._grok_kill_day == s["day"]:
             return True
         if grok_kill_switch_hit(s["day_start_equity"], s["realized_today"], s["unrealized"],
@@ -235,18 +256,25 @@ class GrokBotRiskBase(IStrategy):
     def confirm_trade_entry(self, pair: str, order_type: str, amount: float, rate: float,
                             time_in_force: str, current_time: datetime,
                             entry_tag: Optional[str], side: str, **kwargs) -> bool:
-        if self.grok_kill_switch_active(current_time):
+        # Fail closed: Freqtrade treats an exception in this callback as "confirmed".
+        try:
+            if not self._grok_validated:
+                self.grok_validate()
+            if self.grok_kill_switch_active(current_time):
+                return False
+            if self.grok_cooldown_active(current_time):
+                return False
+            return True
+        except Exception as e:
+            logger.error("GrokBot risk gate failed, entry refused: %s", e)
             return False
-        if self.grok_cooldown_active(current_time):
-            return False
-        return True
 
     def bot_loop_start(self, **kwargs) -> None:
         # live / dry-run: evaluate every loop so the switch latches even without a signal
         try:
             self.grok_kill_switch_active(datetime.now(timezone.utc))
         except Exception as e:                              # never break the bot loop
-            logger.debug("GrokBot kill-switch check skipped: %s", e)
+            logger.warning("GrokBot kill-switch check failed: %s", e)
 
     # ------------------------------------------------------------------ sizing
 
@@ -258,14 +286,21 @@ class GrokBotRiskBase(IStrategy):
     def custom_stake_amount(self, pair: str, current_time: datetime, current_rate: float,
                             proposed_stake: float, min_stake: float, max_stake: float,
                             entry_tag: Optional[str], side: str, **kwargs) -> float:
-        if self.grok_kill_switch_active(current_time):
+        # Fail closed: Freqtrade falls back to the proposed (unlimited) stake on an exception.
+        try:
+            if not self._grok_validated:
+                self.grok_validate()
+            if self.grok_kill_switch_active(current_time):
+                return 0.0
+            lev = self.grok_effective_leverage()
+            equity = self.grok_realized_equity(Trade.get_trades_proxy(is_open=True))
+            return grok_position_stake(
+                equity=equity,
+                stop_fraction=self.grok_stop_fraction(pair, current_rate, side, lev),
+                leverage=lev,
+                risk_fraction=self.grok_risk_per_trade,
+                cost_fraction=self.grok_roundtrip_cost,
+                min_stake=min_stake, max_stake=max_stake)
+        except Exception as e:
+            logger.error("GrokBot sizing failed, no entry: %s", e)
             return 0.0
-        lev = self.grok_effective_leverage()
-        equity = self.grok_realized_equity(Trade.get_trades_proxy(is_open=True))
-        return grok_position_stake(
-            equity=equity,
-            stop_fraction=self.grok_stop_fraction(pair, current_rate, side, lev),
-            leverage=lev,
-            risk_fraction=self.grok_risk_per_trade,
-            cost_fraction=self.grok_roundtrip_cost,
-            min_stake=min_stake, max_stake=max_stake)

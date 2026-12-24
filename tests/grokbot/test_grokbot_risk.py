@@ -164,6 +164,10 @@ def test_default_rules_validate(mocker):
     ('grok_max_daily_loss', 0.05, 'grok_max_daily_loss'),
     ('stoploss', -1.0, 'stoploss'),
     ('position_adjustment_enable', True, 'position_adjustment_enable'),
+    ('grok_cooldown_minutes', 0, 'grok_cooldown_minutes'),
+    ('grok_max_consecutive_losses', 99, 'grok_max_consecutive_losses'),
+    ('order_types', {'entry': 'market', 'exit': 'market', 'stoploss': 'market',
+                     'stoploss_on_exchange': False}, 'stoploss_on_exchange'),
 ])
 def test_loosened_rule_is_refused(mocker, attr, value, match):
     strategy, _ = make_strategy(mocker)
@@ -176,11 +180,27 @@ def test_loosened_rule_is_refused(mocker, attr, value, match):
     ({'margin_mode': 'cross'}, 'isolated'),
     ({'force_entry_enable': True}, 'force_entry_enable'),
     ({'trailing_stop': True}, 'trailing_stop'),
+    ({'dry_run': False}, 'dry_run'),
+    ({'edge': {'enabled': True}}, 'edge'),
 ])
 def test_bad_config_is_refused(mocker, config, match):
     strategy, _ = make_strategy(mocker, **config)
     with pytest.raises(OperationalException, match=match):
         strategy.bot_start()
+
+
+def test_gates_fail_closed_when_the_check_itself_breaks(mocker):
+    # Freqtrade's wrapper would turn an exception into "confirmed" / the proposed stake
+    strategy, _ = make_strategy(mocker)
+    strategy.wallets.get_free.side_effect = RuntimeError("wallet down")
+    assert confirm(strategy) is False
+    assert stake(strategy) == 0.0
+
+
+def test_gates_refuse_entries_of_an_invalid_setup_even_without_bot_start(mocker):
+    strategy, _ = make_strategy(mocker, dry_run=False)
+    assert confirm(strategy) is False
+    assert stake(strategy) == 0.0
 
 
 # ---------------------------------------------------------------- daily kill-switch (pure)
@@ -255,6 +275,15 @@ def test_kill_switch_latches_until_midnight_utc_then_resets(mocker):
     bag._unrealized = +50.0                      # price recovers the same day: still blocked
     assert confirm(strategy, NOW + timedelta(hours=3)) is False
     assert confirm(strategy, DAY + timedelta(days=1, minutes=1)) is True
+
+
+def test_latch_is_dropped_when_time_goes_back(mocker):
+    bag = FakeTrade(stake=1000.0, unrealized=-300.0)
+    strategy, book = make_strategy(mocker, free=9000.0, open_trades=[bag])
+    assert confirm(strategy) is False
+    book['open'] = []                            # a new backtest run starts earlier, flat
+    strategy.wallets.get_free.return_value = 10000.0
+    assert confirm(strategy, DAY - timedelta(days=30)) is True
 
 
 # ---------------------------------------------------------------- loss cooldown
