@@ -1,0 +1,52 @@
+{
+    "$comment": "GrokBot parity run of the PR #23 BB + ATR DCA study. SPOT, long only, no leverage. Backtest only.",
+    "dry_run": true,
+    "dry_run_wallet": 10000,
+    "max_open_trades": 1,
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 1.0,
+    "fiat_display_currency": "USD",
+    "trading_mode": "spot",
+    "fee": 0.0015,
+    "force_entry_enable": false,
+    "dataformat_ohlcv": "json",
+    "entry_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exit_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exchange": {
+        "name": "binance",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {},
+        "ccxt_async_config": {},
+        "pair_whitelist": [
+            "BTC/USDT",
+            "ETH/USDT",
+            "SOL/USDT"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "telegram": {
+        "enabled": false,
+        "token": "",
+        "chat_id": ""
+    },
+    "bot_name": "grokbot-parity-spot",
+    "initial_state": "running",
+    "internals": {
+        "process_throttle_secs": 5
+    }
+}
