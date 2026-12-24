@@ -1,0 +1,72 @@
+{
+ "label": "ETH 4H (upstream base)",
+ "config": "pivot/noloss/N5/k2",
+ "holdout_candles": 6781,
+ "holdout": [
+  1698436800,
+  1796083200
+ ],
+ "fee_per_side_in_freqtrade": 0.0015,
+ "trade_count": {
+  "grokbot": 92,
+  "freqtrade": 92,
+  "of_which_open_bag": [
+   1,
+   1
+  ]
+ },
+ "trade_match": {
+  "matched": 92,
+  "of": 92,
+  "ratio": 1.0,
+  "tolerance": "exact candle (0 ms) on entry and exit",
+  "mismatched": [],
+  "closed_trades_with_different_dca_fill_count": 0,
+  "max_abs_pnl_diff_usdt": 0.04268608026944776
+ },
+ "total_return": {
+  "grokbot_published": 0.4365,
+  "grokbot_sim_on_freqtrade_data": 0.4365085061609546,
+  "freqtrade_raw": 0.43433910118600005,
+  "freqtrade_bag_marked_like_grokbot": 0.4364851421642564,
+  "verdict_uses": "freqtrade_raw vs grokbot_published",
+  "diff_pp_raw": -0.21608988139999452,
+  "diff_pp_marked": -0.0014857835743620207
+ },
+ "max_drawdown_mark_to_market": {
+  "grokbot": 0.37510425418598003,
+  "freqtrade": 0.37508848211564616,
+  "diff_pp": -0.0015772070333874844,
+  "freqtrade_native_closed_trades_only": 0.09431217190899714
+ },
+ "profit_factor": {
+  "closed_grokbot": null,
+  "closed_freqtrade": null,
+  "with_bag_grokbot": 3.964898874669002,
+  "with_bag_freqtrade": 3.964924414694662,
+  "freqtrade_raw_forced_exit": 3.907956297002224,
+  "gross_profit": [
+   5837.339342827414,
+   5837.01421945
+  ],
+  "bag_marked": [
+   [
+    -1472.2542812178854
+   ],
+   [
+    -1472.162797812
+   ]
+  ]
+ },
+ "self_check": {
+  "fill_log_vs_export_amount_max_rel_gap": 1.6978483325052095e-16,
+  "equity_curve_max_abs_diff_usdt": 0.3334396723421378
+ },
+ "criteria": {
+  "1_trades_match_ge_95pct": true,
+  "2_return_within_2pp": true,
+  "3_max_drawdown_within_1pp": true,
+  "4_mismatches_explained": true
+ },
+ "verdict": "PASS"
+}
