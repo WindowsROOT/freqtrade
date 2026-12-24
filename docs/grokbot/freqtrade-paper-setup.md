@@ -19,7 +19,7 @@
 |---|---|
 | Repo | `~/GrokBot-freqtrade` clone จาก `https://github.com/WindowsROOT/freqtrade` สาขาตั้งต้น `develop` (commit `6fd003c65`, 2022-05-17) |
 | Python | 3.10.19 ที่ uv จัดการ อยู่ใน `.venv` (gitignored) |
-| Freqtrade | `develop-6fd003c65` ติดตั้งแบบ editable |
+| Freqtrade | `develop-6fd003c65` ติดตั้งแบบ editable (เลขท้ายคือ hash ของ commit ที่ checkout อยู่ จึงเปลี่ยนตาม commit ของสาขานี้) |
 | ccxt | 1.83.1 |
 | ไฟล์ dependency | `docs/grokbot/requirements-py310-macos.txt` |
 
