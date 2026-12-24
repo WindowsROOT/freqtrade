@@ -1,0 +1,65 @@
+{
+    "$comment": "GrokBot family D (SMC+PA+BB, PR #33, NO-GO) parity run. BACKTEST ONLY: no keys, no orders; the strategy refuses dry-run and live. Futures, isolated, 3x cap, long and short. fee = 5 bps taker + 2 bps slippage (GrokBot baseline costs). Data: user_data/data/grokbot_famd, written by scripts/grokbot/famd_prepare_data.py from GrokBot's locked dataset, cut at the holdout start.",
+    "dry_run": true,
+    "dry_run_wallet": 10000,
+    "max_open_trades": 10,
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 1.0,
+    "fiat_display_currency": "USD",
+    "trading_mode": "futures",
+    "margin_mode": "isolated",
+    "fee": 0.0007,
+    "force_entry_enable": false,
+    "dataformat_ohlcv": "feather",
+    "grokbot_famd": {
+        "$comment": "full_history: indicators start at the first candle of the data (2023-01-01), as in the study; trade_start: first candle that may carry an entry.",
+        "full_history": true,
+        "trade_start": "2024-01-01T00:00:00Z"
+    },
+    "entry_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exit_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exchange": {
+        "name": "binance",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {},
+        "ccxt_async_config": {},
+        "pair_whitelist": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "SOL/USDT:USDT",
+            "BNB/USDT:USDT",
+            "XRP/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "ADA/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LINK/USDT:USDT",
+            "SUI/USDT:USDT"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "telegram": {
+        "enabled": false,
+        "token": "",
+        "chat_id": ""
+    },
+    "bot_name": "grokbot-famd-parity",
+    "initial_state": "running",
+    "internals": {
+        "process_throttle_secs": 5
+    }
+}
