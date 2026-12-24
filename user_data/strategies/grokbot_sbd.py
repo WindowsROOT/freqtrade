@@ -17,6 +17,8 @@ Fill model of the study: signals on closed candles, fills at the next candle's o
 + 0.05% slippage per side.  Freqtrade has no slippage setting, so the parity config charges
 fee = 0.15% and this file adds the slippage back where the study compares against a fill price.
 """
+import json
+import os
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -148,8 +150,37 @@ class GrokBotSbdParity(IStrategy):
         tranche = float(first.safe_filled) * float(first.safe_price)
         return min(tranche, max_stake)
 
+    # ------------------------------------------------------------------ fill log (diagnostic)
+
+    _sbd_fill_seen = None
+
+    def sbd_log_fills(self, trade: Trade) -> None:
+        """Opt-in, read-only: with GROKBOT_FILL_LOG=<path> every filled entry order is appended
+        to that file as one JSON line.  scripts/grokbot/parity_verdict.py rebuilds the
+        mark-to-market equity curve from it (the 2022 backtest export has no per-order data).
+        It takes no part in any trading decision."""
+        path = os.environ.get('GROKBOT_FILL_LOG')
+        if not path:
+            return
+        if self._sbd_fill_seen is None:
+            self._sbd_fill_seen = set()
+            open(path, 'w').close()
+        for idx, o in enumerate(trade.select_filled_orders(trade.entry_side)):
+            if o.order_filled_date is None:
+                continue
+            key = (trade.pair, int(_utc(trade.open_date).timestamp()), idx)
+            if key in self._sbd_fill_seen:
+                continue
+            self._sbd_fill_seen.add(key)
+            with open(path, 'a') as f:
+                f.write(json.dumps({
+                    "pair": trade.pair, "trade_open_ts": key[1] * 1000, "idx": idx,
+                    "filled_ts": int(_utc(o.order_filled_date).timestamp()) * 1000,
+                    "price": float(o.safe_price), "amount": float(o.safe_filled)}) + "\n")
+
     def custom_exit(self, pair: str, trade: Trade, current_time: datetime, current_rate: float,
                     current_profit: float, **kwargs):
+        self.sbd_log_fills(trade)
         if self.sbd_decision(trade, current_time) != 'sell':
             return None
         # noloss: the actual fill must be profitable too, otherwise the bag is kept

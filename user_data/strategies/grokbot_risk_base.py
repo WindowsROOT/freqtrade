@@ -167,6 +167,10 @@ class GrokBotRiskBase(IStrategy):
             errors.append("grok_max_consecutive_losses must be in [1, 3]")
         if self.grok_cooldown_minutes < 30:
             errors.append("grok_cooldown_minutes must be >= 30")
+        api = cfg.get('api_server') or {}
+        if api.get('enabled') and str(api.get('listen_ip_address', '')) not in (
+                '127.0.0.1', 'localhost', '::1'):
+            errors.append("api_server.listen_ip_address must be 127.0.0.1 (localhost only)")
         if errors:
             raise OperationalException("GrokBot risk rules: " + "; ".join(errors))
         self._grok_validated = True

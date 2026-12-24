@@ -182,11 +182,32 @@ def test_loosened_rule_is_refused(mocker, attr, value, match):
     ({'trailing_stop': True}, 'trailing_stop'),
     ({'dry_run': False}, 'dry_run'),
     ({'edge': {'enabled': True}}, 'edge'),
+    ({'api_server': {'enabled': True, 'listen_ip_address': '0.0.0.0'}}, 'api_server'),
 ])
 def test_bad_config_is_refused(mocker, config, match):
     strategy, _ = make_strategy(mocker, **config)
     with pytest.raises(OperationalException, match=match):
         strategy.bot_start()
+
+
+def test_api_server_on_localhost_is_accepted(mocker):
+    strategy, _ = make_strategy(
+        mocker, api_server={'enabled': True, 'listen_ip_address': '127.0.0.1'})
+    strategy.bot_start()
+
+
+def test_paper_config_file_is_safe():
+    import json
+    root = Path(__file__).resolve().parents[2]
+    cfg = json.loads((root / 'user_data' / 'config.grokbot.json').read_text())
+    assert cfg['dry_run'] is True
+    assert cfg['exchange']['key'] == '' and cfg['exchange']['secret'] == ''
+    assert cfg['force_entry_enable'] is False
+    api = cfg['api_server']
+    assert api['enabled'] is True and api['listen_ip_address'] == '127.0.0.1'
+    # the login lives in the gitignored secrets file, never in the committed config
+    assert not ({'password', 'jwt_secret_key', 'ws_token', 'username'} & set(api))
+    assert cfg['add_config_files'] == ['config.grokbot.secrets.json']
 
 
 def test_gates_fail_closed_when_the_check_itself_breaks(mocker):

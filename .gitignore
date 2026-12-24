@@ -9,6 +9,9 @@ user_data/*
 # GrokBot paper setup (configs carry no keys; data, results and databases stay ignored)
 !user_data/config.grokbot.json
 !user_data/config.grokbot.parity-spot.json
+# local FreqUI / API login - never commit
+user_data/config.grokbot.secrets.json
+*.secrets.json
 !user_data/strategies/
 user_data/strategies/*
 !user_data/strategies/grokbot_*.py
@@ -98,6 +101,7 @@ target/
 
 .env
 .venv
+.venv-upstream
 .idea
 .vscode
 

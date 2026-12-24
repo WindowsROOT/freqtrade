@@ -52,6 +52,18 @@
         "token": "",
         "chat_id": ""
     },
+    "$comment_api": "FreqUI / REST API on localhost ONLY. Username, password, jwt_secret_key and ws_token live in the gitignored user_data/config.grokbot.secrets.json (create it with scripts/grokbot/make_api_secrets.py). Never change listen_ip_address to 0.0.0.0.",
+    "add_config_files": [
+        "config.grokbot.secrets.json"
+    ],
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "127.0.0.1",
+        "listen_port": 8080,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "CORS_origins": []
+    },
     "bot_name": "grokbot-paper",
     "initial_state": "running",
     "internals": {

@@ -9,7 +9,7 @@
 - ติดตั้ง Freqtrade จาก fork ของ Kit ได้แล้ว: `freqtrade develop-6fd003c65` บน Python 3.10.19
 - Freqtrade ให้ผลตรงกับ GrokBot PR #23 ทุกรอบซื้อขาย: ETH 4H ปิดครบ 91 จาก 91 รอบ เวลาเข้าออกตรงกันทุกรอบ ETH 1D 8 จาก 8 รอบ
 - ตัวเลขผลตอบแทนต่างกัน 0.16 ถึง 0.21 จุด เพราะ Freqtrade บังคับขายถุงที่ยังถืออยู่ตอนจบและคิดค่าธรรมเนียมขาย ส่วน GrokBot ตีราคาถุงโดยไม่คิดค่าขาย พอตีราคาแบบเดียวกันตัวเลขตรงกัน (ตารางข้อ 4)
-- กฎความเสี่ยงของ GrokBot อยู่ใน base class `GrokBotRiskBase` แล้ว มี test 49 ข้อ ผ่านทั้งหมด
+- กฎความเสี่ยงของ GrokBot อยู่ใน base class `GrokBotRiskBase` แล้ว มี test 52 ข้อ ผ่านทั้งหมด
 - PR #23 สรุปว่า NO-GO และงานนี้ไม่ได้เปลี่ยนข้อสรุปนั้น กลยุทธ์นี้ใช้เพื่อตรวจว่า Freqtrade คำนวณตรงกับ GrokBot เท่านั้น
 - เรื่องใหญ่ที่ Kit ต้องตัดสินใจ: **fork นี้เป็นโค้ดเดือนพฤษภาคม 2022 ตามหลัง upstream 17,220 commit** (ข้อ 8)
 
@@ -62,7 +62,9 @@ cd ~/GrokBot-freqtrade
 | `user_data/strategies/grokbot_sbd_core.py` | Indicator และสัญญาณของ PR #23 (port ตรงจาก `sbd_core.py`) |
 | `user_data/strategies/grokbot_sbd.py` | `GrokBotSbdEth4h`, `GrokBotSbdEth1d` (parity, spot, DCA) และ `GrokBotSbdRisk` (ใช้กฎความเสี่ยง) |
 | `scripts/grokbot/parity_check.py` | เทียบผล Freqtrade กับ simulator ของ GrokBot ทีละรอบ |
-| `tests/grokbot/test_grokbot_risk.py` | Test 49 ข้อ |
+| `tests/grokbot/test_grokbot_risk.py` | Test 52 ข้อ |
+| `scripts/grokbot/parity_verdict.py` | คำตัดสิน PASS / FAIL ตามกติกา 4 ข้อ (ดู `parity-verdict.md`) |
+| `scripts/grokbot/make_api_secrets.py` | สร้างไฟล์รหัสของ FreqUI (`user_data/config.grokbot.secrets.json`, gitignored) |
 | `.gitignore` | เปิดให้ commit เฉพาะ config สองไฟล์และ `user_data/strategies/grokbot_*.py` ข้อมูลราคา ผล backtest และ database ยัง ignore เหมือนเดิม |
 
 ## 4. Parity กับ GrokBot PR #23
@@ -149,6 +151,10 @@ Strategy ของ PR #23 เป็น spot ไม่ใช้ leverage แล�
 
 ตัวเลขนี้ยืนยันว่ากฎทำงาน ไม่ได้บอกว่า strategy มี edge ผลเป็นลบและสอดคล้องกับ NO-GO ของ PR #23
 
+### คำตัดสิน PASS / FAIL
+
+ตามกติกา 4 ข้อของ Fable: **ETH 4H = PASS, ETH 1D = PASS** รายละเอียดทุกเกณฑ์ นิยาม max drawdown และ profit factor อยู่ใน [`parity-verdict.md`](parity-verdict.md)
+
 ## 5. กฎความเสี่ยงใน `GrokBotRiskBase`
 
 ที่มา: `RULES.md` และ `trading/scalping/risk_guard.py` ของ GrokBot
@@ -213,6 +219,43 @@ Fork รุ่นนี้ไม่มีคำสั่ง `freqtrade show-conf
 
 ทดสอบ dry-run แล้ว 50 วินาที (และอีก 25 วินาทีหลังแก้ตาม reviewer): bot ขึ้นสถานะ RUNNING, log แจ้ง "Dry run is enabled. All trades are simulated.", ไม่มี error, ปิดด้วย SIGINT ได้ปกติ ไม่มีไม้เปิดในช่วงนั้น
 
+### FreqUI (หน้าเว็บของ Freqtrade) เฉพาะ localhost
+
+ติดตั้งแล้วด้วย `.venv/bin/freqtrade install-ui` (FreqUI 3.3.1 รุ่นล่าสุด ติดตั้งผ่านโดยไม่ต้องแก้อะไร ไฟล์อยู่ใน `freqtrade/rpc/api_server/ui/installed/` ซึ่ง gitignored)
+`api_server` เปิดอยู่ใน `user_data/config.grokbot.json` ผูกกับ `127.0.0.1` พอร์ต 8080 เท่านั้น
+
+```bash
+cd ~/GrokBot-freqtrade
+
+# แบบที่ 1: dry-run พร้อม API server (bot จำลองการซื้อขายและมีหน้าเว็บ)
+.venv/bin/freqtrade trade -c user_data/config.grokbot.json \
+    --db-url sqlite:///user_data/tradesv3.grokbot.dryrun.sqlite
+
+# แบบที่ 2: webserver อย่างเดียว (ไม่มี bot ใช้ดูข้อมูลและรัน backtest จากหน้าเว็บ)
+.venv/bin/freqtrade webserver -c user_data/config.grokbot.json
+```
+
+- เปิด browser บนเครื่องนี้ที่ `http://127.0.0.1:8080` ช่อง URL ของ bot ในหน้า login ใส่ `http://127.0.0.1:8080`
+- Username และ password อยู่ในไฟล์ `user_data/config.grokbot.secrets.json` (key `api_server.username` และ `api_server.password`) ไฟล์นี้ gitignored สิทธิ์ 600 และถูกโหลดอัตโนมัติผ่าน `add_config_files` ใน config หลัก
+  ดูค่าด้วย `cat user_data/config.grokbot.secrets.json` บนเครื่องนี้เท่านั้น อย่า commit และอย่าส่งต่อ
+- สร้างรหัสใหม่: `.venv/bin/python -I scripts/grokbot/make_api_secrets.py --rotate` (ไฟล์หายก็ใช้คำสั่งเดียวกันโดยไม่ต้องใส่ `--rotate`) ถ้าไม่มีไฟล์นี้ Freqtrade จะไม่ยอมเริ่มด้วย config นี้
+- หยุด: กด Ctrl+C ใน terminal ที่รันอยู่ หรือ `pkill -TERM -f "freqtrade (trade|webserver)"` แล้วตรวจด้วย `lsof -nP -iTCP:8080 -sTCP:LISTEN` ว่าไม่มีอะไรฟังอยู่
+- ห้ามเปลี่ยน `listen_ip_address` เป็น `0.0.0.0` `GrokBotRiskBase` จะปฏิเสธการเริ่ม bot ถ้า API ไม่ได้ผูกกับ localhost ถ้าจะดูจากเครื่องอื่นให้ใช้ SSH tunnel: `ssh -L 8080:127.0.0.1:8080 <เครื่องนี้>`
+
+ผลตรวจ (รันสั้นๆ แล้วหยุด ไม่ได้เปิดค้างไว้):
+
+| ตรวจ | ผล |
+|---|---|
+| `freqtrade webserver` ราว 12 วินาที | ฟังที่ `127.0.0.1:8080` เท่านั้น (`lsof`) `/api/v1/ping` ตอบ `pong` หน้า `/` ตอบ 200 เป็นหน้า FreqUI |
+| เรียกผ่าน IP ของเครื่องในวง LAN | ต่อไม่ได้ (ไม่ได้ฟังที่ `0.0.0.0`) |
+| Login | รหัสจากไฟล์ secrets ได้ token ไม่ใส่รหัสได้ 401 รหัสผิดได้ 401 |
+| `freqtrade trade` (dry-run) ราว 50 วินาที | `show_config` ตอบ `dry_run: true`, `state: running`, `force_entry_enable: false` ไม่มีไม้เปิด |
+| Secrets ใน log | ไม่พบ password, jwt secret หรือ ws token ใน log ของทั้งสองรอบ |
+
+หมายเหตุ: FreqUI 3.3.1 เป็นรุ่นปัจจุบัน ส่วน API ของ base ปี 2022 เป็นรุ่น 2.15 หน้า login, ping และ `show_config` ใช้ได้ แต่ผมไม่ได้เปิดดูทุกหน้าใน browser หน้าที่ต้องใช้ endpoint ที่ base ปี 2022 ยังไม่มีอาจว่างหรือแจ้ง error
+ถ้าเจอ ให้ใช้สาขา `grokbot/paper-setup-upstream` (API รุ่นปัจจุบัน) หรือติดตั้ง UI รุ่นเก่าด้วย `freqtrade install-ui --ui-version <รุ่น>`
+`ws_token` ถูกสร้างไว้ในไฟล์ secrets ด้วย base ปี 2022 ยังไม่ใช้ค่านี้ base ใหม่ใช้
+
 ห้ามเปลี่ยน `dry_run` เป็น `false` ใน config นี้ และห้ามใส่ key กฎของ GrokBot คือ live ปิดจนกว่าจะพิสูจน์ edge หลังหักค่าธรรมเนียมบน out-of-sample ซึ่ง strategy นี้ไม่ผ่าน
 
 ## 7. Tests
@@ -223,7 +266,7 @@ Fork รุ่นนี้ไม่มีคำสั่ง `freqtrade show-conf
 
 | ชุด | ผล |
 |---|---|
-| `tests/grokbot` (ใหม่) | 49 ผ่าน |
+| `tests/grokbot` (ใหม่) | 52 ผ่าน |
 | รวมกับ test เดิมที่เกี่ยวข้อง (`test_wallets`, `test_protections`, `test_persistence`, `test_strategy_helpers`, `test_configuration`) | 465 ผ่าน, 1 ข้าม |
 
 Test ใหม่ครอบคลุม: ขนาดไม้ (0.5% ที่ stop, stop กว้างไม้เล็ก, รวมต้นทุน, ขั้นต่ำและเพดาน, spot กับ futures), เพดาน leverage 3x,
