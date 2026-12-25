@@ -23,7 +23,7 @@ parity and trade-list parity against the GrokBot implementation on the locked da
 - `freqtrade lookahead-analysis` on six classes: no bias (`docs/grokbot/parity-results/famd-lookahead-analysis.csv`).
 - Docs note `docs/grokbot/family-d-port.md` (Thai summary, 12 decisions, mapping, parity tables, every mismatch).
 - `scripts/grokbot/famd_parity_tables.py` prints the markdown tables of the docs note from the JSON.
-- Draft PR opened in WindowsROOT/freqtrade (base `upstream-develop-mirror`, "DO NOT MERGE").
+- Draft PR https://github.com/WindowsROOT/freqtrade/pull/3 (base `upstream-develop-mirror`, "DO NOT MERGE").
 
 ## Left
 - Nothing required by GB-25. Open points are listed in section 8 of the docs note
