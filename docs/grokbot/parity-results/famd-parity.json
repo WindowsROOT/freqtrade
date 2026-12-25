@@ -1,0 +1,3572 @@
+{
+ "costs": {
+  "freqtrade_fee": 0.0007,
+  "taker_fee": 0.0005,
+  "taker_slip": 0.0002
+ },
+ "dataset_sha256": "91d63b262e67f28cb53faa767981fa31da18d8162a390abf01dd59b5291e1663",
+ "grid": [
+  {
+   "label": "swing50",
+   "length": 50,
+   "rule": "swing"
+  },
+  {
+   "label": "swing20",
+   "length": 20,
+   "rule": "swing"
+  },
+  {
+   "confluence": false,
+   "label": "internal",
+   "rule": "internal"
+  },
+  {
+   "confluence": true,
+   "label": "internal+conf",
+   "rule": "internal"
+  },
+  {
+   "label": "ema",
+   "rule": "ema"
+  },
+  {
+   "label": "bbrsi",
+   "rule": "bbrsi"
+  },
+  {
+   "label": "fvg",
+   "rule": "fvg"
+  }
+ ],
+ "grokbot_ref": "research/swing-family-d-smc @ 17e6087 (GrokBot PR #33, NO-GO)",
+ "lookahead": {
+  "core": {
+   "cuts_per_series": 12,
+   "mismatch": 0,
+   "per_series": [
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "ADAUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "AVAXUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "BNBUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "BTCUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "DOGEUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "ETHUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "LINKUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "SOLUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "SUIUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 0,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 1,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 2,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 3,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 4,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 5,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    },
+    {
+     "cuts": 12,
+     "member": 6,
+     "mismatch": 0,
+     "symbol": "XRPUSDT"
+    }
+   ],
+   "seed": 20261225,
+   "values_checked": 3449606
+  },
+  "strategy": {
+   "mismatch": 0,
+   "values_checked": 252000
+  }
+ },
+ "registered_walk_forward": [
+  {
+   "artifact": "bot_d_F_wf.json",
+   "folds": [
+    {
+     "engine_refused_entries": 10,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 0,
+     "freqtrade_trades": 39,
+     "grokbot_trades": 29,
+     "last_candle_entries": 0,
+     "match_pct": 74.35897435897436,
+     "matched": 29,
+     "member": 0,
+     "only_freqtrade": 10,
+     "only_freqtrade_refused_by_engine": 10,
+     "only_grokbot": 0,
+     "oos_end": "2024-11-01T00:00:00Z",
+     "oos_start": "2024-08-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing50F",
+     "union": 39
+    },
+    {
+     "engine_refused_entries": 12,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 1,
+     "freqtrade_trades": 42,
+     "grokbot_trades": 32,
+     "last_candle_entries": 0,
+     "match_pct": 76.19047619047619,
+     "matched": 32,
+     "member": 0,
+     "only_freqtrade": 10,
+     "only_freqtrade_refused_by_engine": 10,
+     "only_grokbot": 0,
+     "oos_end": "2025-02-01T00:00:00Z",
+     "oos_start": "2024-11-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing50F",
+     "union": 42
+    },
+    {
+     "engine_refused_entries": 95,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 2,
+     "freqtrade_trades": 142,
+     "grokbot_trades": 80,
+     "last_candle_entries": 0,
+     "match_pct": 46.05263157894737,
+     "matched": 70,
+     "member": 3,
+     "only_freqtrade": 72,
+     "only_freqtrade_refused_by_engine": 69,
+     "only_grokbot": 10,
+     "oos_end": "2025-05-01T00:00:00Z",
+     "oos_start": "2025-02-01T00:00:00Z",
+     "strategy": "GrokBotFamDInternalConfF",
+     "union": 152
+    },
+    {
+     "engine_refused_entries": 79,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 3,
+     "freqtrade_trades": 170,
+     "grokbot_trades": 111,
+     "last_candle_entries": 0,
+     "match_pct": 60.57142857142857,
+     "matched": 106,
+     "member": 3,
+     "only_freqtrade": 64,
+     "only_freqtrade_refused_by_engine": 60,
+     "only_grokbot": 5,
+     "oos_end": "2025-08-01T00:00:00Z",
+     "oos_start": "2025-05-01T00:00:00Z",
+     "strategy": "GrokBotFamDInternalConfF",
+     "union": 175
+    },
+    {
+     "engine_refused_entries": 92,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 4,
+     "freqtrade_trades": 139,
+     "grokbot_trades": 69,
+     "last_candle_entries": 0,
+     "match_pct": 44.44444444444444,
+     "matched": 64,
+     "member": 3,
+     "only_freqtrade": 75,
+     "only_freqtrade_refused_by_engine": 72,
+     "only_grokbot": 5,
+     "oos_end": "2025-11-01T00:00:00Z",
+     "oos_start": "2025-08-01T00:00:00Z",
+     "strategy": "GrokBotFamDInternalConfF",
+     "union": 144
+    },
+    {
+     "engine_refused_entries": 9,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 5,
+     "freqtrade_trades": 37,
+     "grokbot_trades": 29,
+     "last_candle_entries": 0,
+     "match_pct": 78.37837837837837,
+     "matched": 29,
+     "member": 0,
+     "only_freqtrade": 8,
+     "only_freqtrade_refused_by_engine": 8,
+     "only_grokbot": 0,
+     "oos_end": "2026-02-01T00:00:00Z",
+     "oos_start": "2025-11-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing50F",
+     "union": 37
+    }
+   ],
+   "freqtrade_trades": 569,
+   "match_pct": 56.02716468590832,
+   "matched": 330,
+   "published_matched_pct": 94.28571428571429,
+   "published_rejections": {
+    "daily_risk_budget": 297
+   },
+   "published_trades": 350,
+   "setup": "F",
+   "union": 589
+  },
+  {
+   "artifact": "bot_d_D_wf.json",
+   "folds": [
+    {
+     "engine_refused_entries": 1,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 0,
+     "freqtrade_trades": 90,
+     "grokbot_trades": 90,
+     "last_candle_entries": 1,
+     "match_pct": 97.8021978021978,
+     "matched": 89,
+     "member": 4,
+     "only_freqtrade": 1,
+     "only_freqtrade_refused_by_engine": 1,
+     "only_grokbot": 1,
+     "oos_end": "2024-11-01T00:00:00Z",
+     "oos_start": "2024-08-01T00:00:00Z",
+     "strategy": "GrokBotFamDEmaD",
+     "union": 91
+    },
+    {
+     "engine_refused_entries": 0,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 1,
+     "freqtrade_trades": 92,
+     "grokbot_trades": 92,
+     "last_candle_entries": 0,
+     "match_pct": 100.0,
+     "matched": 92,
+     "member": 1,
+     "only_freqtrade": 0,
+     "only_freqtrade_refused_by_engine": 0,
+     "only_grokbot": 0,
+     "oos_end": "2025-02-01T00:00:00Z",
+     "oos_start": "2024-11-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing20D",
+     "union": 92
+    },
+    {
+     "engine_refused_entries": 0,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 2,
+     "freqtrade_trades": 84,
+     "grokbot_trades": 84,
+     "last_candle_entries": 0,
+     "match_pct": 100.0,
+     "matched": 84,
+     "member": 4,
+     "only_freqtrade": 0,
+     "only_freqtrade_refused_by_engine": 0,
+     "only_grokbot": 0,
+     "oos_end": "2025-05-01T00:00:00Z",
+     "oos_start": "2025-02-01T00:00:00Z",
+     "strategy": "GrokBotFamDEmaD",
+     "union": 84
+    },
+    {
+     "engine_refused_entries": 0,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 3,
+     "freqtrade_trades": 91,
+     "grokbot_trades": 92,
+     "last_candle_entries": 1,
+     "match_pct": 98.91304347826087,
+     "matched": 91,
+     "member": 1,
+     "only_freqtrade": 0,
+     "only_freqtrade_refused_by_engine": 0,
+     "only_grokbot": 1,
+     "oos_end": "2025-08-01T00:00:00Z",
+     "oos_start": "2025-05-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing20D",
+     "union": 92
+    },
+    {
+     "engine_refused_entries": 1,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 4,
+     "freqtrade_trades": 83,
+     "grokbot_trades": 82,
+     "last_candle_entries": 0,
+     "match_pct": 98.79518072289157,
+     "matched": 82,
+     "member": 1,
+     "only_freqtrade": 1,
+     "only_freqtrade_refused_by_engine": 1,
+     "only_grokbot": 0,
+     "oos_end": "2025-11-01T00:00:00Z",
+     "oos_start": "2025-08-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing20D",
+     "union": 83
+    },
+    {
+     "engine_refused_entries": 1,
+     "engine_rerun_reproduces_published": true,
+     "exit_differs": 0,
+     "fold": 5,
+     "freqtrade_trades": 86,
+     "grokbot_trades": 85,
+     "last_candle_entries": 0,
+     "match_pct": 98.83720930232558,
+     "matched": 85,
+     "member": 1,
+     "only_freqtrade": 1,
+     "only_freqtrade_refused_by_engine": 1,
+     "only_grokbot": 0,
+     "oos_end": "2026-02-01T00:00:00Z",
+     "oos_start": "2025-11-01T00:00:00Z",
+     "strategy": "GrokBotFamDSwing20D",
+     "union": 86
+    }
+   ],
+   "freqtrade_trades": 526,
+   "match_pct": 99.0530303030303,
+   "matched": 523,
+   "published_matched_pct": 99.61904761904762,
+   "published_rejections": {
+    "daily_risk_budget": 3
+   },
+   "published_trades": 525,
+   "setup": "D",
+   "union": 528
+  }
+ ],
+ "signals": {
+  "bars": 468188,
+  "match_pct": 100.0,
+  "mismatch_bars": 0,
+  "per_symbol_member": [
+   {
+    "bars": 6762,
+    "ft_long": 22,
+    "ft_short": 24,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 22,
+    "ref_short": 24,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 48,
+    "ft_short": 55,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 48,
+    "ref_short": 55,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 165,
+    "ft_short": 177,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 165,
+    "ref_short": 177,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 117,
+    "ft_short": 176,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 117,
+    "ref_short": 176,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 55,
+    "ft_short": 56,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 55,
+    "ref_short": 56,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 19,
+    "ft_short": 19,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 19,
+    "ref_short": 19,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 310,
+    "ft_short": 268,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 310,
+    "ref_short": 268,
+    "symbol": "ADAUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 19,
+    "ft_short": 22,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 19,
+    "ref_short": 22,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 50,
+    "ft_short": 58,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 50,
+    "ref_short": 58,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 171,
+    "ft_short": 156,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 171,
+    "ref_short": 156,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 117,
+    "ft_short": 154,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 117,
+    "ref_short": 154,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 49,
+    "ft_short": 50,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 49,
+    "ref_short": 50,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 13,
+    "ft_short": 33,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 13,
+    "ref_short": 33,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 293,
+    "ft_short": 259,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 293,
+    "ref_short": 259,
+    "symbol": "AVAXUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 26,
+    "ft_short": 19,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 26,
+    "ref_short": 19,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 54,
+    "ft_short": 51,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 54,
+    "ref_short": 51,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 185,
+    "ft_short": 150,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 185,
+    "ref_short": 150,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 138,
+    "ft_short": 147,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 138,
+    "ref_short": 147,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 59,
+    "ft_short": 60,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 59,
+    "ref_short": 60,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 16,
+    "ft_short": 32,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 16,
+    "ref_short": 32,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 256,
+    "ft_short": 244,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 256,
+    "ref_short": 244,
+    "symbol": "BNBUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 27,
+    "ft_short": 24,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 27,
+    "ref_short": 24,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 60,
+    "ft_short": 52,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 60,
+    "ref_short": 52,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 192,
+    "ft_short": 153,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 192,
+    "ref_short": 153,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 143,
+    "ft_short": 151,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 143,
+    "ref_short": 151,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 59,
+    "ft_short": 60,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 59,
+    "ref_short": 60,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 21,
+    "ft_short": 30,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 21,
+    "ref_short": 30,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 297,
+    "ft_short": 301,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 297,
+    "ref_short": 301,
+    "symbol": "BTCUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 21,
+    "ft_short": 25,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 21,
+    "ref_short": 25,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 45,
+    "ft_short": 43,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 45,
+    "ref_short": 43,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 170,
+    "ft_short": 164,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 170,
+    "ref_short": 164,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 127,
+    "ft_short": 164,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 127,
+    "ref_short": 164,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 55,
+    "ft_short": 56,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 55,
+    "ref_short": 56,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 16,
+    "ft_short": 15,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 16,
+    "ref_short": 15,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 293,
+    "ft_short": 281,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 293,
+    "ref_short": 281,
+    "symbol": "DOGEUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 27,
+    "ft_short": 23,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 27,
+    "ref_short": 23,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 55,
+    "ft_short": 51,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 55,
+    "ref_short": 51,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 194,
+    "ft_short": 150,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 194,
+    "ref_short": 150,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 148,
+    "ft_short": 149,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 148,
+    "ref_short": 149,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 59,
+    "ft_short": 60,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 59,
+    "ref_short": 60,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 17,
+    "ft_short": 21,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 17,
+    "ref_short": 21,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 345,
+    "ft_short": 328,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 345,
+    "ref_short": 328,
+    "symbol": "ETHUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 19,
+    "ft_short": 23,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 19,
+    "ref_short": 23,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 52,
+    "ft_short": 47,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 52,
+    "ref_short": 47,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 176,
+    "ft_short": 160,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 176,
+    "ref_short": 160,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 120,
+    "ft_short": 157,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 120,
+    "ref_short": 157,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 61,
+    "ft_short": 62,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 61,
+    "ref_short": 62,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 18,
+    "ft_short": 21,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 18,
+    "ref_short": 21,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 298,
+    "ft_short": 263,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 298,
+    "ref_short": 263,
+    "symbol": "LINKUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 22,
+    "ft_short": 24,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 22,
+    "ref_short": 24,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 56,
+    "ft_short": 46,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 56,
+    "ref_short": 46,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 175,
+    "ft_short": 171,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 175,
+    "ref_short": 171,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 117,
+    "ft_short": 170,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 117,
+    "ref_short": 170,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 54,
+    "ft_short": 55,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 54,
+    "ref_short": 55,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 15,
+    "ft_short": 41,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 15,
+    "ref_short": 41,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 233,
+    "ft_short": 229,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 233,
+    "ref_short": 229,
+    "symbol": "SOLUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 18,
+    "ft_short": 20,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 18,
+    "ref_short": 20,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 40,
+    "ft_short": 51,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 40,
+    "ref_short": 51,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 140,
+    "ft_short": 156,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 140,
+    "ref_short": 156,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 85,
+    "ft_short": 153,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 85,
+    "ref_short": 153,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 55,
+    "ft_short": 55,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 55,
+    "ref_short": 55,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 23,
+    "ft_short": 23,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 23,
+    "ref_short": 23,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6026,
+    "ft_long": 241,
+    "ft_short": 216,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 241,
+    "ref_short": 216,
+    "symbol": "SUIUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 19,
+    "ft_short": 22,
+    "label": "swing50",
+    "member": 0,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 19,
+    "ref_short": 22,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 53,
+    "ft_short": 51,
+    "label": "swing20",
+    "member": 1,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 53,
+    "ref_short": 51,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 158,
+    "ft_short": 161,
+    "label": "internal",
+    "member": 2,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 158,
+    "ref_short": 161,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 123,
+    "ft_short": 161,
+    "label": "internal+conf",
+    "member": 3,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 123,
+    "ref_short": 161,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 59,
+    "ft_short": 60,
+    "label": "ema",
+    "member": 4,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 59,
+    "ref_short": 60,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 15,
+    "ft_short": 20,
+    "label": "bbrsi",
+    "member": 5,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 15,
+    "ref_short": 20,
+    "symbol": "XRPUSDT"
+   },
+   {
+    "bars": 6762,
+    "ft_long": 245,
+    "ft_short": 256,
+    "label": "fvg",
+    "member": 6,
+    "mismatch_bars": 0,
+    "mismatch_long": 0,
+    "mismatch_short": 0,
+    "ref_long": 245,
+    "ref_short": 256,
+    "symbol": "XRPUSDT"
+   }
+  ],
+  "ref_long": 7243,
+  "ref_short": 7385,
+  "stops": {
+   "mismatch": 0,
+   "per_symbol": [
+    {
+     "mismatch": 0,
+     "symbol": "ADAUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "AVAXUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "BNBUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "BTCUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "DOGEUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "ETHUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "LINKUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "SOLUSDT",
+     "values": 13524
+    },
+    {
+     "mismatch": 0,
+     "symbol": "SUIUSDT",
+     "values": 12052
+    },
+    {
+     "mismatch": 0,
+     "symbol": "XRPUSDT",
+     "values": 13524
+    }
+   ],
+   "values": 133768
+  }
+ },
+ "trades": {
+  "match_pct": 99.99278082587352,
+  "matched": 13851,
+  "mismatches": 1,
+  "per_member_setup": [
+   {
+    "freqtrade": {
+     "long": 134,
+     "reasons": {
+      "opposite_signal": 13,
+      "stop": 211,
+      "time_stop": 49,
+      "window_end": 8
+     },
+     "rejected_signals": 0,
+     "short": 147,
+     "trades": 281
+    },
+    "label": "swing50",
+    "member": 0,
+    "per_symbol": {
+     "freqtrade_trades": 281,
+     "grokbot_trades": 281,
+     "kill_switch_days": 2,
+     "match_pct": 100.0,
+     "matched": 281,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 13
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00021403193356439587,
+        "exit_over_5bps": 0,
+        "trades": 211
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 49
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 8,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 13,
+      "stop": 211,
+      "time_stop": 49,
+      "window_end": 8
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 281
+    },
+    "portfolio": {
+     "freqtrade_trades": 281,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 194,
+      "only_per_symbol": 87,
+      "only_portfolio": 11
+     },
+     "grokbot_trades": 205,
+     "kill_switch_days": 1,
+     "match_pct": 66.43835616438356,
+     "matched": 194,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 11,
+      "refused_entry_direct": 87
+     },
+     "mismatch_count": 98,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 10
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00017055387370490394,
+        "exit_over_5bps": 0,
+        "trades": 143
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 33
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 8,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 11,
+      "stop": 152,
+      "time_stop": 34,
+      "window_end": 8
+     },
+     "refused_entries": 88,
+     "rejections": {
+      "daily_risk_budget": 88
+     },
+     "signals_blocked": 0,
+     "skipped": {},
+     "union": 292
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDSwing50F"
+   },
+   {
+    "freqtrade": {
+     "long": 146,
+     "reasons": {
+      "breakeven_stop": 5,
+      "stop": 286,
+      "trail_stop": 11,
+      "window_end": 8
+     },
+     "rejected_signals": 0,
+     "short": 164,
+     "trades": 310
+    },
+    "label": "swing50",
+    "member": 0,
+    "per_symbol": {
+     "freqtrade_trades": 310,
+     "grokbot_trades": 310,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 310,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 5
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00020034605227214897,
+        "exit_over_5bps": 0,
+        "trades": 286
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 11
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 8,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 5,
+      "stop": 286,
+      "trail_stop": 11,
+      "window_end": 8
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 310
+    },
+    "portfolio": {
+     "freqtrade_trades": 310,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 310,
+      "only_per_symbol": 0,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 310,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 310,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 0
+     },
+     "mismatch_count": 0,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 5
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00020034605227214897,
+        "exit_over_5bps": 0,
+        "trades": 286
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 11
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 8,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 5,
+      "stop": 286,
+      "trail_stop": 11,
+      "window_end": 8
+     },
+     "refused_entries": 0,
+     "rejections": {},
+     "signals_blocked": 0,
+     "skipped": {},
+     "union": 310
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDSwing50D"
+   },
+   {
+    "freqtrade": {
+     "long": 271,
+     "reasons": {
+      "opposite_signal": 114,
+      "stop": 388,
+      "time_stop": 43,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 284,
+     "trades": 555
+    },
+    "label": "swing20",
+    "member": 1,
+    "per_symbol": {
+     "freqtrade_trades": 555,
+     "grokbot_trades": 555,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 555,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 114
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0002552648372685651,
+        "exit_over_5bps": 0,
+        "trades": 388
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 43
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 114,
+      "stop": 388,
+      "time_stop": 43,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 555
+    },
+    "portfolio": {
+     "freqtrade_trades": 555,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 297,
+      "only_per_symbol": 258,
+      "only_portfolio": 29
+     },
+     "grokbot_trades": 326,
+     "kill_switch_days": 3,
+     "match_pct": 50.85616438356164,
+     "matched": 297,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 29,
+      "refused_entry_direct": 253
+     },
+     "mismatch_count": 287,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 76
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00018597731076808177,
+        "exit_over_5bps": 0,
+        "trades": 200
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 19
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.036036036036036,
+        "exit_over_5bps": 2,
+        "trades": 2
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 83,
+      "stop": 215,
+      "time_stop": 21,
+      "window_end": 7
+     },
+     "refused_entries": 286,
+     "rejections": {
+      "daily_risk_budget": 286
+     },
+     "signals_blocked": 4,
+     "skipped": {},
+     "union": 584
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDSwing20F"
+   },
+   {
+    "freqtrade": {
+     "long": 340,
+     "reasons": {
+      "breakeven_stop": 4,
+      "stop": 670,
+      "trail_stop": 19,
+      "window_end": 9
+     },
+     "rejected_signals": 0,
+     "short": 362,
+     "trades": 702
+    },
+    "label": "swing20",
+    "member": 1,
+    "per_symbol": {
+     "freqtrade_trades": 702,
+     "grokbot_trades": 702,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 702,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 4
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 670
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 19
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 9,
+        "trades": 9
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 4,
+      "stop": 670,
+      "trail_stop": 19,
+      "window_end": 9
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 702
+    },
+    "portfolio": {
+     "freqtrade_trades": 702,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 698,
+      "only_per_symbol": 4,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 698,
+     "kill_switch_days": 1,
+     "match_pct": 99.43019943019944,
+     "matched": 698,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 4
+     },
+     "mismatch_count": 4,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 4
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 666
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 19
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 9,
+        "trades": 9
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 4,
+      "stop": 666,
+      "trail_stop": 19,
+      "window_end": 9
+     },
+     "refused_entries": 4,
+     "rejections": {
+      "daily_risk_budget": 4
+     },
+     "signals_blocked": 0,
+     "skipped": {},
+     "union": 702
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDSwing20D"
+   },
+   {
+    "freqtrade": {
+     "long": 718,
+     "reasons": {
+      "opposite_signal": 681,
+      "stop": 684,
+      "time_stop": 5,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 662,
+     "trades": 1380
+    },
+    "label": "internal",
+    "member": 2,
+    "per_symbol": {
+     "freqtrade_trades": 1380,
+     "grokbot_trades": 1380,
+     "kill_switch_days": 2,
+     "match_pct": 100.0,
+     "matched": 1380,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 681
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0002447680822419418,
+        "exit_over_5bps": 0,
+        "trades": 684
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 5
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 681,
+      "stop": 684,
+      "time_stop": 5,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 1380
+    },
+    "portfolio": {
+     "freqtrade_trades": 1380,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 643,
+      "only_per_symbol": 737,
+      "only_portfolio": 127
+     },
+     "grokbot_trades": 770,
+     "kill_switch_days": 8,
+     "match_pct": 42.667551426675516,
+     "matched": 643,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 30,
+      "knock_on_only_grokbot": 127,
+      "refused_entry_direct": 707
+     },
+     "mismatch_count": 864,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 311
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0002382843526609335,
+        "exit_over_5bps": 0,
+        "trades": 326
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 4
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.03225483321646805,
+        "exit_over_5bps": 2,
+        "trades": 2
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 368,
+      "stop": 394,
+      "time_stop": 4,
+      "window_end": 4
+     },
+     "refused_entries": 952,
+     "rejections": {
+      "daily_risk_budget": 952
+     },
+     "signals_blocked": 32,
+     "skipped": {},
+     "union": 1507
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDInternalF"
+   },
+   {
+    "freqtrade": {
+     "long": 916,
+     "reasons": {
+      "breakeven_stop": 8,
+      "opposite_signal": 73,
+      "stop": 1657,
+      "trail_stop": 37,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 869,
+     "trades": 1785
+    },
+    "label": "internal",
+    "member": 2,
+    "per_symbol": {
+     "freqtrade_trades": 1785,
+     "grokbot_trades": 1785,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 1785,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 8
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 73
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1657
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 37
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 8,
+      "opposite_signal": 73,
+      "stop": 1657,
+      "trail_stop": 37,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 1785
+    },
+    "portfolio": {
+     "freqtrade_trades": 1785,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1694,
+      "only_per_symbol": 91,
+      "only_portfolio": 11
+     },
+     "grokbot_trades": 1705,
+     "kill_switch_days": 3,
+     "match_pct": 94.3207126948775,
+     "matched": 1694,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 4,
+      "knock_on_only_grokbot": 11,
+      "refused_entry_direct": 87
+     },
+     "mismatch_count": 102,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 8
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 72
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1571
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 34
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.03834142956280362,
+        "exit_over_5bps": 9,
+        "trades": 9
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 8,
+      "opposite_signal": 72,
+      "stop": 1582,
+      "trail_stop": 34,
+      "window_end": 9
+     },
+     "refused_entries": 88,
+     "rejections": {
+      "daily_risk_budget": 88
+     },
+     "signals_blocked": 4,
+     "skipped": {},
+     "union": 1796
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDInternalD"
+   },
+   {
+    "freqtrade": {
+     "long": 556,
+     "reasons": {
+      "opposite_signal": 526,
+      "stop": 615,
+      "time_stop": 9,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 604,
+     "trades": 1160
+    },
+    "label": "internal+conf",
+    "member": 3,
+    "per_symbol": {
+     "freqtrade_trades": 1160,
+     "grokbot_trades": 1160,
+     "kill_switch_days": 1,
+     "match_pct": 100.0,
+     "matched": 1160,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 526
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00023921537357463052,
+        "exit_over_5bps": 0,
+        "trades": 615
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 9
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 526,
+      "stop": 615,
+      "time_stop": 9,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 1160
+    },
+    "portfolio": {
+     "freqtrade_trades": 1160,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 526,
+      "only_per_symbol": 634,
+      "only_portfolio": 96
+     },
+     "grokbot_trades": 622,
+     "kill_switch_days": 8,
+     "match_pct": 41.87898089171974,
+     "matched": 526,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 17,
+      "knock_on_only_grokbot": 96,
+      "refused_entry_direct": 617
+     },
+     "mismatch_count": 730,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 236
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00021268299599452867,
+        "exit_over_5bps": 0,
+        "trades": 281
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 5
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.036036036036036,
+        "exit_over_5bps": 4,
+        "trades": 4
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 277,
+      "stop": 332,
+      "time_stop": 7,
+      "window_end": 6
+     },
+     "refused_entries": 817,
+     "rejections": {
+      "daily_risk_budget": 817
+     },
+     "signals_blocked": 14,
+     "skipped": {},
+     "union": 1256
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDInternalConfF"
+   },
+   {
+    "freqtrade": {
+     "long": 659,
+     "reasons": {
+      "breakeven_stop": 9,
+      "opposite_signal": 52,
+      "stop": 1412,
+      "trail_stop": 38,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 862,
+     "trades": 1521
+    },
+    "label": "internal+conf",
+    "member": 3,
+    "per_symbol": {
+     "freqtrade_trades": 1521,
+     "grokbot_trades": 1521,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 1521,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 9
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 52
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1412
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 38
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 9,
+      "opposite_signal": 52,
+      "stop": 1412,
+      "trail_stop": 38,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 1521
+    },
+    "portfolio": {
+     "freqtrade_trades": 1521,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1478,
+      "only_per_symbol": 43,
+      "only_portfolio": 6
+     },
+     "grokbot_trades": 1484,
+     "kill_switch_days": 2,
+     "match_pct": 96.79109364767518,
+     "matched": 1478,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 4,
+      "knock_on_only_grokbot": 6,
+      "refused_entry_direct": 39
+     },
+     "mismatch_count": 49,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 9
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 50
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1373
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 36
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 9,
+      "opposite_signal": 50,
+      "stop": 1379,
+      "trail_stop": 36,
+      "window_end": 10
+     },
+     "refused_entries": 40,
+     "rejections": {
+      "daily_risk_budget": 40
+     },
+     "signals_blocked": 4,
+     "skipped": {},
+     "union": 1527
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDInternalConfD"
+   },
+   {
+    "freqtrade": {
+     "long": 398,
+     "reasons": {
+      "opposite_signal": 329,
+      "stop": 433,
+      "time_stop": 29,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 403,
+     "trades": 801
+    },
+    "label": "ema",
+    "member": 4,
+    "per_symbol": {
+     "freqtrade_trades": 801,
+     "grokbot_trades": 801,
+     "kill_switch_days": 2,
+     "match_pct": 100.0,
+     "matched": 801,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 329
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00024434941967022006,
+        "exit_over_5bps": 0,
+        "trades": 433
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 29
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 329,
+      "stop": 433,
+      "time_stop": 29,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 801
+    },
+    "portfolio": {
+     "freqtrade_trades": 801,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 429,
+      "only_per_symbol": 372,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 429,
+     "kill_switch_days": 4,
+     "match_pct": 53.558052434456926,
+     "matched": 429,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 367
+     },
+     "mismatch_count": 372,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 180
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00024434941967022006,
+        "exit_over_5bps": 0,
+        "trades": 235
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 8
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 6,
+        "trades": 6
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 180,
+      "stop": 235,
+      "time_stop": 8,
+      "window_end": 6
+     },
+     "refused_entries": 367,
+     "rejections": {
+      "daily_risk_budget": 367
+     },
+     "signals_blocked": 5,
+     "skipped": {},
+     "union": 801
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDEmaF"
+   },
+   {
+    "freqtrade": {
+     "long": 398,
+     "reasons": {
+      "breakeven_stop": 2,
+      "opposite_signal": 59,
+      "stop": 722,
+      "trail_stop": 18
+     },
+     "rejected_signals": 0,
+     "short": 403,
+     "trades": 801
+    },
+    "label": "ema",
+    "member": 4,
+    "per_symbol": {
+     "freqtrade_trades": 801,
+     "grokbot_trades": 801,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 801,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 2
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 59
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00029112081513826826,
+        "exit_over_5bps": 0,
+        "trades": 722
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 18
+       }
+      },
+      "stop_kind_diff": 2
+     },
+     "reasons": {
+      "breakeven_stop": 2,
+      "opposite_signal": 59,
+      "stop": 722,
+      "trail_stop": 18
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 801
+    },
+    "portfolio": {
+     "freqtrade_trades": 801,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 797,
+      "only_per_symbol": 4,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 797,
+     "kill_switch_days": 0,
+     "match_pct": 99.50062421972534,
+     "matched": 797,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 4
+     },
+     "mismatch_count": 4,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 2
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 59
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00029112081513826826,
+        "exit_over_5bps": 0,
+        "trades": 718
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 18
+       }
+      },
+      "stop_kind_diff": 2
+     },
+     "reasons": {
+      "breakeven_stop": 2,
+      "opposite_signal": 59,
+      "stop": 718,
+      "trail_stop": 18
+     },
+     "refused_entries": 4,
+     "rejections": {
+      "daily_risk_budget": 4
+     },
+     "signals_blocked": 0,
+     "skipped": {},
+     "union": 801
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDEmaD"
+   },
+   {
+    "freqtrade": {
+     "long": 118,
+     "reasons": {
+      "opposite_signal": 22,
+      "stop": 190,
+      "time_stop": 41,
+      "window_end": 5
+     },
+     "rejected_signals": 0,
+     "short": 140,
+     "trades": 258
+    },
+    "label": "bbrsi",
+    "member": 5,
+    "per_symbol": {
+     "freqtrade_trades": 258,
+     "grokbot_trades": 258,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 258,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 22
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00021537025736739768,
+        "exit_over_5bps": 0,
+        "trades": 190
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 41
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.036036036036036,
+        "exit_over_5bps": 5,
+        "trades": 5
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 22,
+      "stop": 190,
+      "time_stop": 41,
+      "window_end": 5
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 258
+    },
+    "portfolio": {
+     "freqtrade_trades": 258,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 217,
+      "only_per_symbol": 41,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 217,
+     "kill_switch_days": 1,
+     "match_pct": 84.10852713178295,
+     "matched": 217,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 41
+     },
+     "mismatch_count": 41,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 20
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0002085070892410279,
+        "exit_over_5bps": 0,
+        "trades": 158
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 35
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.036036036036036,
+        "exit_over_5bps": 4,
+        "trades": 4
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 20,
+      "stop": 158,
+      "time_stop": 35,
+      "window_end": 4
+     },
+     "refused_entries": 49,
+     "rejections": {
+      "daily_risk_budget": 49
+     },
+     "signals_blocked": 0,
+     "skipped": {
+      "stop_too_wide": 1
+     },
+     "union": 258
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDBbRsiF"
+   },
+   {
+    "freqtrade": {
+     "long": 120,
+     "reasons": {
+      "stop": 253,
+      "trail_stop": 8
+     },
+     "rejected_signals": 0,
+     "short": 141,
+     "trades": 261
+    },
+    "label": "bbrsi",
+    "member": 5,
+    "per_symbol": {
+     "freqtrade_trades": 261,
+     "grokbot_trades": 261,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 261,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00024246342843281532,
+        "exit_over_5bps": 0,
+        "trades": 253
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "stop": 253,
+      "trail_stop": 8
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 261
+    },
+    "portfolio": {
+     "freqtrade_trades": 261,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 261,
+      "only_per_symbol": 0,
+      "only_portfolio": 0
+     },
+     "grokbot_trades": 261,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 261,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 0,
+      "knock_on_only_grokbot": 0,
+      "refused_entry_direct": 0
+     },
+     "mismatch_count": 0,
+     "prices": {
+      "by_reason": {
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00024246342843281532,
+        "exit_over_5bps": 0,
+        "trades": 253
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 8
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "stop": 253,
+      "trail_stop": 8
+     },
+     "refused_entries": 0,
+     "rejections": {},
+     "signals_blocked": 0,
+     "skipped": {
+      "stop_too_wide": 1
+     },
+     "union": 261
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDBbRsiD"
+   },
+   {
+    "freqtrade": {
+     "long": 921,
+     "reasons": {
+      "opposite_signal": 1145,
+      "stop": 670,
+      "time_stop": 2,
+      "window_end": 10
+     },
+     "rejected_signals": 0,
+     "short": 906,
+     "trades": 1827
+    },
+    "label": "fvg",
+    "member": 6,
+    "per_symbol": {
+     "freqtrade_trades": 1827,
+     "grokbot_trades": 1827,
+     "kill_switch_days": 0,
+     "match_pct": 100.0,
+     "matched": 1827,
+     "mismatches": [],
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 1145
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00025083612040122105,
+        "exit_over_5bps": 0,
+        "trades": 670
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 2
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 10,
+        "trades": 10
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 1145,
+      "stop": 670,
+      "time_stop": 2,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 1827
+    },
+    "portfolio": {
+     "freqtrade_trades": 1827,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 929,
+      "only_per_symbol": 898,
+      "only_portfolio": 190
+     },
+     "grokbot_trades": 1119,
+     "kill_switch_days": 2,
+     "match_pct": 46.05850272682201,
+     "matched": 929,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 7,
+      "knock_on_only_grokbot": 190,
+      "refused_entry_direct": 891
+     },
+     "mismatch_count": 1088,
+     "prices": {
+      "by_reason": {
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 590
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00025083612040122105,
+        "exit_over_5bps": 0,
+        "trades": 336
+       },
+       "time_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 2
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.02862985685071584,
+        "exit_over_5bps": 1,
+        "trades": 1
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "opposite_signal": 724,
+      "stop": 388,
+      "time_stop": 2,
+      "window_end": 5
+     },
+     "refused_entries": 1468,
+     "rejections": {
+      "daily_risk_budget": 1468
+     },
+     "signals_blocked": 11,
+     "skipped": {
+      "stop_too_wide": 3
+     },
+     "union": 2017
+    },
+    "setup": "F",
+    "strategy": "GrokBotFamDFvgF"
+   },
+   {
+    "freqtrade": {
+     "long": 1087,
+     "reasons": {
+      "breakeven_stop": 4,
+      "opposite_signal": 552,
+      "stop": 1606,
+      "trail_stop": 38,
+      "window_end": 9
+     },
+     "rejected_signals": 0,
+     "short": 1122,
+     "trades": 2209
+    },
+    "label": "fvg",
+    "member": 6,
+    "per_symbol": {
+     "freqtrade_trades": 2209,
+     "grokbot_trades": 2210,
+     "kill_switch_days": 0,
+     "match_pct": 99.95475113122171,
+     "matched": 2209,
+     "mismatches": [
+      {
+       "entry_bar": 1769889600000,
+       "exit_bar": 1769889600000,
+       "explanation": "GrokBot entered at the open of the LAST candle of the window and closed it at that candle's close (window_end). Freqtrade's backtester never opens a trade on the last candle of its data. Engine edge at the window end, not a signal or rule difference; the port's entry signal on the previous candle is present.",
+       "kind": "only_grokbot",
+       "reason": "window_end",
+       "side": "short",
+       "symbol": "BNBUSDT"
+      }
+     ],
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 4
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 552
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1606
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 38
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 9,
+        "trades": 9
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 4,
+      "opposite_signal": 552,
+      "stop": 1606,
+      "trail_stop": 38,
+      "window_end": 10
+     },
+     "refused_entries": [],
+     "rejections": {},
+     "signals_blocked": 0,
+     "union": 2210
+    },
+    "portfolio": {
+     "freqtrade_trades": 2209,
+     "grokbot_portfolio_vs_per_symbol": {
+      "common": 1932,
+      "only_per_symbol": 278,
+      "only_portfolio": 113
+     },
+     "grokbot_trades": 2045,
+     "kill_switch_days": 1,
+     "match_pct": 83.125269048644,
+     "matched": 1931,
+     "mismatch_classes": {
+      "knock_on_exit_differs": 0,
+      "knock_on_only_freqtrade": 5,
+      "knock_on_only_grokbot": 114,
+      "refused_entry_direct": 273
+     },
+     "mismatch_count": 392,
+     "prices": {
+      "by_reason": {
+       "breakeven_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 4
+       },
+       "opposite_signal": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 478
+       },
+       "stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.00026717727212011155,
+        "exit_over_5bps": 0,
+        "trades": 1406
+       },
+       "trail_stop": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.0,
+        "exit_over_5bps": 0,
+        "trades": 34
+       },
+       "window_end": {
+        "entry_max_rel": 0.0,
+        "exit_max_rel": 0.039064398541919676,
+        "exit_over_5bps": 9,
+        "trades": 9
+       }
+      },
+      "stop_kind_diff": 0
+     },
+     "reasons": {
+      "breakeven_stop": 4,
+      "opposite_signal": 501,
+      "stop": 1493,
+      "trail_stop": 37,
+      "window_end": 10
+     },
+     "refused_entries": 306,
+     "rejections": {
+      "daily_risk_budget": 306
+     },
+     "signals_blocked": 4,
+     "skipped": {
+      "stop_too_wide": 3
+     },
+     "union": 2323
+    },
+    "setup": "D",
+    "strategy": "GrokBotFamDFvgD"
+   }
+  ],
+  "unexplained": 0,
+  "union": 13852
+ },
+ "warmup_600": [
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "swing50",
+   "member": 0,
+   "signal_bars": 261
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "swing20",
+   "member": 1,
+   "signal_bars": 581
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "internal",
+   "member": 2,
+   "signal_bars": 1783
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "internal+conf",
+   "member": 3,
+   "signal_bars": 1508
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "ema",
+   "member": 4,
+   "signal_bars": 626
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 0,
+   "label": "bbrsi",
+   "member": 5,
+   "signal_bars": 230
+  },
+  {
+   "bars": 36600,
+   "changed_bars": 548,
+   "label": "fvg",
+   "member": 6,
+   "signal_bars": 3087
+  }
+ ],
+ "what": "GrokBot swing family D: Freqtrade port vs GrokBot implementation",
+ "window": {
+  "end": "2026-02-01T00:00:00Z",
+  "holdout": "not opened",
+  "indicators_from": "2023-01-01T00:00:00Z",
+  "start": "2024-01-01T00:00:00Z"
+ }
+}
