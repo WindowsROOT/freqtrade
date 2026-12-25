@@ -91,6 +91,28 @@ def main():
             b["match_pct"], sum(b["rejections"].values()), c["refused_entry_direct"],
             b["mismatch_count"] - c["refused_entry_direct"]))
 
+    print("\n### Trade parity, reference C: the published walk-forward artifacts, fold by fold\n")
+    print("| Setup | Fold (OOS window) | Member selected by the study | Published trades | "
+          "Freqtrade trades | Reproduced | Only Freqtrade (of which refused by the engine) | "
+          "Only GrokBot (of which last-candle entries) |")
+    print("|---|---|---|---|---|---|---|---|")
+    for x in r["registered_walk_forward"]:
+        for f in x["folds"]:
+            print("| %s | %d (%s to %s) | `%s` | %d | %d | %d | %d (%d) | %d (%d) |" % (
+                x["setup"], f["fold"], f["oos_start"][:10], f["oos_end"][:10], grid[f["member"]]["label"],
+                f["grokbot_trades"], f["freqtrade_trades"], f["matched"], f["only_freqtrade"],
+                f["only_freqtrade_refused_by_engine"], f["only_grokbot"], f["last_candle_entries"]))
+        print("| **%s** | all six | | **%d** | **%d** | **%d (%.1f%% of published)** | %d (%d) | %d (%d) |" % (
+            x["setup"], x["published_trades"], x["freqtrade_trades"], x["matched"],
+            x["published_matched_pct"], sum(f["only_freqtrade"] for f in x["folds"]),
+            sum(f["only_freqtrade_refused_by_engine"] for f in x["folds"]),
+            sum(f["only_grokbot"] for f in x["folds"]),
+            sum(f["last_candle_entries"] for f in x["folds"])))
+        print("| | engine re-run reproduces the published trades | %s | | | | | |" % (
+            "yes, all six folds" if all(f["engine_rerun_reproduces_published"] for f in x["folds"])
+            else "NO"))
+        print("| | published refusals | %s | | | | | |" % json.dumps(x["published_rejections"]))
+
     print("\n### Warm-up sensitivity: indicators started 600 candles earlier instead of at 2023-01-01\n")
     print("| Member | Bars compared | Signal bars (full history) | Bars whose signal changes |")
     print("|---|---|---|---|")

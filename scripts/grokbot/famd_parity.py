@@ -39,6 +39,7 @@ import subprocess
 import sys
 import time
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -178,15 +179,22 @@ def warmup_sensitivity(core, frames, grid, warmup=600):
 
 
 # --------------------------------------------------------------------------- 3. trades
-def run_freqtrade(args, classes, out_dir):
+def run_freqtrade(args, classes, out_dir, timerange=None, trade_start=None):
+    """One ``freqtrade backtesting`` process (never ``trade``); returns {class: result}."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for f in out_dir.glob("backtest-result-*"):
         f.unlink()
-    cmd = [sys.executable, "-B", "-m", "freqtrade", "backtesting", "--userdir", "user_data",
-           "-c", args.config, "--datadir", args.ft_data, "--strategy-path", "user_data/strategies",
-           "--strategy-list"] + classes + ["-i", "4h", "--timerange", args.timerange,
-                                           "--export", "trades", "--backtest-directory", str(out_dir),
-                                           "--cache", "none"]
+    configs = ["-c", args.config]
+    if trade_start is not None:
+        override = out_dir / "override.json"
+        with open(override, "w") as fh:
+            json.dump({"grokbot_famd": {"full_history": True, "trade_start": trade_start}}, fh)
+        configs += ["-c", str(override)]
+    cmd = [sys.executable, "-B", "-m", "freqtrade", "backtesting", "--userdir", "user_data"] + configs + [
+        "--datadir", args.ft_data, "--strategy-path", "user_data/strategies",
+        "--strategy-list"] + classes + ["-i", "4h", "--timerange", timerange or args.timerange,
+                                        "--export", "trades", "--backtest-directory", str(out_dir),
+                                        "--cache", "none"]
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=os.getcwd())
     log = out_dir / "backtest.log"
     with open(log, "w") as fh:
@@ -198,6 +206,68 @@ def run_freqtrade(args, classes, out_dir):
         name = [n for n in z.namelist() if n.endswith(".json") and "_config" not in n
                 and "market_change" not in n][0]
         return json.load(io.TextIOWrapper(z.open(name), "utf-8"))["strategy"]
+
+
+def registered_folds(args, fam, prereg, slip, ref, data, grid):
+    """Reference C: the PUBLISHED walk-forward artifacts (results/bot_d_<setup>_wf.json), fold
+    by fold.  Each fold is its own Freqtrade backtest of the member the study selected for it:
+    indicators from 2023-01-01, entries from the fold start, data ending with the fold."""
+    out = []
+    for st in SETUPS:
+        path = os.path.join(os.path.expanduser(args.results), "bot_d_%s_wf.json" % st)
+        with open(path) as fh:
+            wf = json.load(fh)
+        folds = []
+        equity = wf["initial_equity"]
+        for fold in wf["per_fold"]:
+            k = fold["grid_index"]
+            start = _iso_ms(fold["oos_start"])
+            end = _iso_ms(fold["oos_end"])
+            name = fam.FAMD_CLASSES[(k, st)]
+            res = run_freqtrade(args, [name], Path(args.bt_dir) / "folds",
+                                timerange="%d-%d" % (prereg.WARMUP_START_MS // 1000, (end - STEP_MS) // 1000),
+                                trade_start=fold["oos_start"])
+            ft = [t for t in ft_trades(res[name]) if t["entry_bar"] >= start]
+            gb = gb_trades([t for t in wf["trades"] if t["fold"] == fold["fold"]])
+            c = compare(ft, gb, end - STEP_MS, slip)
+            mm = c.pop("mismatches")
+            # Re-run the fold on the unmodified engine (equity carried from fold to fold, as
+            # harness.walk_forward does): it must reproduce the published trades, and it tells
+            # which entries the engine refused.
+            strat = ref["bot_d"].BotD(grid[k], data, st)
+            raw = ref["engine"].Engine(data, strat, ref["costs"].BASELINE,
+                                       ref["engine"].EngineConfig()).run(start, end, equity)
+            equity = raw["final_equity"]
+            key = lambda t: (t["symbol"], t["entry_bar"], t["exit_bar"], t["side"], t["reason"])  # noqa: E731
+            rerun_equal = sorted(map(key, gb_trades(raw["trades"]))) == sorted(map(key, gb))
+            filled = {(t["symbol"], t["entry_time"]) for t in raw["trades"]}
+            refused = {(s_, now) for now, s_, act in raw["action_log"]
+                       if act.startswith("Entry(") and (s_, now) not in filled}
+            direct = sum(1 for m in mm if m["kind"] == "only_freqtrade"
+                         and (m["symbol"], m["entry_bar"]) in refused)
+            c.update({"engine_rerun_reproduces_published": rerun_equal,
+                      "engine_refused_entries": len(refused),
+                      "only_freqtrade_refused_by_engine": direct})
+            c.update({"fold": fold["fold"], "member": k, "strategy": name, "oos_start": fold["oos_start"],
+                      "oos_end": fold["oos_end"],
+                      "only_freqtrade": sum(1 for m in mm if m["kind"] == "only_freqtrade"),
+                      "only_grokbot": sum(1 for m in mm if m["kind"] == "only_grokbot"),
+                      "last_candle_entries": sum(1 for m in mm if m.get("explanation")),
+                      "exit_differs": sum(1 for m in mm if m["kind"] == "differs")})
+            c.pop("prices")
+            folds.append(c)
+        out.append({"setup": st, "artifact": os.path.basename(path), "published_trades": len(wf["trades"]),
+                    "published_rejections": wf["rejections"], "folds": folds,
+                    "freqtrade_trades": sum(f["freqtrade_trades"] for f in folds),
+                    "matched": sum(f["matched"] for f in folds),
+                    "union": sum(f["union"] for f in folds),
+                    "match_pct": pct(sum(f["matched"] for f in folds), sum(f["union"] for f in folds)),
+                    "published_matched_pct": pct(sum(f["matched"] for f in folds), len(wf["trades"]))})
+    return out
+
+
+def _iso_ms(text):
+    return int(datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp() * 1000)
 
 
 def ft_trades(result):
@@ -313,6 +383,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cuts", type=int, default=12, help="look-ahead cuts per symbol and member")
     ap.add_argument("--seed", type=int, default=20261225)
+    ap.add_argument("--results", default="~/GrokBot-swingD/trading/swing/results",
+                    help="GrokBot published artifacts (read only), for reference C")
     ap.add_argument("--skip-trades", action="store_true")
     args = ap.parse_args()
 
@@ -464,6 +536,11 @@ def main():
                          "unexplained": sum(1 for m in mism if not m.get("explanation"))}
         print("trades (reference A, per symbol): %d of %d matched = %.3f%%  [%.0fs]" % (
             tot_m, tot_u, pct(tot_m, tot_u), time.time() - t0))
+        out["registered_walk_forward"] = registered_folds(args, fam, prereg, slip, ref, data, grid)
+        for r in out["registered_walk_forward"]:
+            print("published %s: %d trades, %d reproduced by Freqtrade (%.1f%%), rejections %s  [%.0fs]" % (
+                r["artifact"], r["published_trades"], r["matched"], r["published_matched_pct"],
+                r["published_rejections"], time.time() - t0))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as fh:
